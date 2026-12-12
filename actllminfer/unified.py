@@ -18,9 +18,8 @@ Examples::
     print(resp.choices[0].message.content)  # attribute access works too
 
     for chunk in completion(model="kimi/moonshot-v1-8k", messages=msgs, stream=True):
-        delta = chunk.choices[0].delta
-        if delta.content:
-            print(delta.content, end="")
+        for choice in chunk.choices:
+            print(choice.delta.get("content", ""), end="")
 
     vec = embedding(model="openai/text-embedding-3-small", input=["hi"])
     print(vec.data[0].embedding)
@@ -41,11 +40,12 @@ import asyncio
 import json
 import time
 import uuid
+from collections import OrderedDict
 from threading import RLock
-from typing import Any, Iterable, Iterator, Mapping, Sequence
+from typing import Any, Iterator, Mapping, Sequence, TypeVar, cast
 
 from .embeddings.base import BaseEmbeddings
-from .exceptions import ConfigurationError, LLMError
+from .exceptions import APIError, ConfigurationError, LLMError
 from .factory import (
     _EMBEDDING_PROVIDER_REGISTRY,
     _PROVIDER_REGISTRY,
@@ -93,7 +93,34 @@ class StreamingChoice(_AttrDict):
 
 
 class Usage(_AttrDict):
-    """Token-usage block returned by the provider."""
+    """Provider fields plus OpenAI-style counts when derivable."""
+
+    @classmethod
+    def from_provider(cls, raw: Mapping[str, Any]) -> Usage:
+        usage = cls(raw)
+        if raw.get("input_tokens") is not None and raw.get("output_tokens") is not None:
+            # Anthropic reports cache reads and writes separately from input_tokens.
+            reads = raw.get("cache_read_input_tokens") or 0
+            writes = raw.get("cache_creation_input_tokens") or 0
+            usage.setdefault("prompt_tokens", raw["input_tokens"] + reads + writes)
+            usage.setdefault("completion_tokens", raw["output_tokens"])
+            if reads:
+                usage.setdefault("prompt_tokens_details", {"cached_tokens": reads})
+        if usage.get("prompt_tokens") is not None and usage.get("completion_tokens") is not None:
+            usage.setdefault("total_tokens", usage["prompt_tokens"] + usage["completion_tokens"])
+        return usage
+
+    def estimate_cost(self, model: str, provider: str | None = None) -> float | None:
+        """Estimate USD at list rates. Cache writes and missing counts are unpriced."""
+        from .pricing import estimate_cost
+
+        prompt = self.get("prompt_tokens")
+        completion = self.get("completion_tokens")
+        if prompt is None or completion is None or self.get("cache_creation_input_tokens"):
+            return None
+        details = self.get("prompt_tokens_details") or {}
+        cached = details.get("cached_tokens", self.get("prompt_cache_hit_tokens"))
+        return estimate_cost(model, prompt, completion, provider=provider, cached_prompt_tokens=cached or 0)
 
 
 class ModelResponse(_AttrDict):
@@ -171,8 +198,9 @@ def _resolve_provider(model: str, provider: str | None, registry: Mapping[str, A
 
 
 _CLIENT_LOCK = RLock()
-_CHAT_CLIENT_CACHE: dict[tuple, BaseChatModel] = {}
-_EMBEDDING_CLIENT_CACHE: dict[tuple, BaseEmbeddings] = {}
+_CLIENT_CACHE_LIMIT = 128
+_CHAT_CLIENT_CACHE: OrderedDict[tuple, BaseChatModel] = OrderedDict()
+_EMBEDDING_CLIENT_CACHE: OrderedDict[tuple, BaseEmbeddings] = OrderedDict()
 
 
 _PER_CALL_KWARGS: frozenset[str] = frozenset({
@@ -180,7 +208,7 @@ _PER_CALL_KWARGS: frozenset[str] = frozenset({
     "temperature", "top_p", "max_tokens", "stop", "stop_sequences",
     "tools", "tool_choice", "response_format", "seed", "user",
     "presence_penalty", "frequency_penalty", "logit_bias", "n",
-    "stream", "callbacks", "logprobs", "top_logprobs", "metadata",
+    "stream", "stream_options", "callbacks", "logprobs", "top_logprobs", "metadata",
 })
 
 
@@ -212,26 +240,33 @@ def _cache_key(provider: str, model: str, init_kwargs: dict[str, Any]) -> tuple:
     return (provider, model, tuple(items))
 
 
-def _get_chat_client(provider: str, model: str, init_kwargs: dict[str, Any]) -> BaseChatModel:
+_Client = TypeVar("_Client", BaseChatModel, BaseEmbeddings)
+
+
+def _cached_client(
+    cache: OrderedDict[tuple, _Client], cls: type[_Client],
+    provider: str, model: str, init_kwargs: dict[str, Any],
+) -> _Client:
     key = _cache_key(provider, model, init_kwargs)
     with _CLIENT_LOCK:
-        client = _CHAT_CLIENT_CACHE.get(key)
-        if client is None:
-            cls = _PROVIDER_REGISTRY[provider]
-            client = cls(model=model, **init_kwargs)
-            _CHAT_CLIENT_CACHE[key] = client
+        if key in cache:
+            cache.move_to_end(key)
+            return cache[key]
+        client = cls(model=model, **init_kwargs)
+        cache[key] = client
+        if len(cache) > _CLIENT_CACHE_LIMIT:
+            cache.popitem(last=False)
         return client
+
+
+def _get_chat_client(provider: str, model: str, init_kwargs: dict[str, Any]) -> BaseChatModel:
+    return _cached_client(_CHAT_CLIENT_CACHE, _PROVIDER_REGISTRY[provider], provider, model, init_kwargs)
 
 
 def _get_embedding_client(provider: str, model: str, init_kwargs: dict[str, Any]) -> BaseEmbeddings:
-    key = _cache_key(provider, model, init_kwargs)
-    with _CLIENT_LOCK:
-        client = _EMBEDDING_CLIENT_CACHE.get(key)
-        if client is None:
-            cls = _EMBEDDING_PROVIDER_REGISTRY[provider]
-            client = cls(model=model, **init_kwargs)
-            _EMBEDDING_CLIENT_CACHE[key] = client
-        return client
+    return _cached_client(
+        _EMBEDDING_CLIENT_CACHE, _EMBEDDING_PROVIDER_REGISTRY[provider], provider, model, init_kwargs
+    )
 
 
 def reset_client_cache() -> None:
@@ -294,7 +329,7 @@ def _chat_result_to_model_response(
         model=llm_output.get("model") or requested_model,
         provider=llm_output.get("provider") or provider,
         choices=choices,
-        usage=Usage(llm_output.get("usage") or {}),
+        usage=Usage.from_provider(llm_output.get("usage") or {}),
     )
     if llm_output.get("system_fingerprint"):
         response["system_fingerprint"] = llm_output["system_fingerprint"]
@@ -308,27 +343,31 @@ def _chunk_to_streaming_response(
     delta: dict[str, Any] = {}
     if msg.content:
         delta["content"] = msg.content if isinstance(msg.content, str) else msg.content
-    tool_calls = _tool_calls_to_openai(msg.tool_calls)
-    if tool_calls is not None:
+    tool_calls = chunk.tool_call_deltas
+    if tool_calls is None:
+        tool_calls = _tool_calls_to_openai(msg.tool_calls)
+    if tool_calls:
         delta["tool_calls"] = tool_calls
-    if msg.additional_kwargs:
-        for k, v in msg.additional_kwargs.items():
-            delta.setdefault(k, v)
-    info = chunk.generation_info or {}
-    return StreamingModelResponse(
+    for k, v in msg.additional_kwargs.items():
+        delta.setdefault(k, v)
+    info = chunk.generation_info
+    response = StreamingModelResponse(
         id=response_id,
         object="chat.completion.chunk",
         created=int(time.time()),
         model=requested_model,
         provider=provider,
-        choices=[
+        choices=[] if info.get("usage_only") else [
             StreamingChoice(
-                index=0,
+                index=info.get("index", 0),
                 delta=Delta(delta),
                 finish_reason=info.get("finish_reason") or info.get("stop_reason"),
             )
         ],
     )
+    if info.get("usage"):
+        response.usage = Usage.from_provider(info["usage"])
+    return response
 
 
 # ---------------------------------------------------------------------------
@@ -375,6 +414,10 @@ def completion(
 
         def _iter() -> Iterator[StreamingModelResponse]:
             for chunk in client.stream(msgs, **call_kwargs):
+                # A [DONE]-only flush is for direct consumers and callbacks.
+                # The unified iterator already delivered all wire fragments.
+                if chunk.generation_info.get("assembly_only"):
+                    continue
                 yield _chunk_to_streaming_response(
                     chunk,
                     response_id=response_id,
@@ -422,6 +465,12 @@ class AsyncStreamIterator:
 
     def __aiter__(self) -> "AsyncStreamIterator":
         return self
+
+    async def aclose(self) -> None:
+        """Release a partially consumed stream between reads."""
+        close = getattr(self._iterator, "close", None)
+        if close is not None:
+            await asyncio.to_thread(close)
 
     async def __anext__(self) -> StreamingModelResponse:
         sentinel = object()
@@ -488,7 +537,7 @@ async def aembedding(
 
 
 class Router:
-    """Try a list of models in order, falling back on transient errors.
+    """Try models in order on LLMError, up to the first delivered chunk.
 
     Useful when a primary provider is rate-limited or unreachable::
 
@@ -529,16 +578,47 @@ class Router:
         messages: str | Sequence[Mapping[str, Any]] | Sequence[BaseMessage] | BaseMessage,
         **kwargs: Any,
     ) -> ModelResponse | Iterator[StreamingModelResponse]:
+        # Determine the return type once, including defaults on the primary.
+        _, primary = self._merged(self._entries[0], kwargs)
+        if primary.get("stream"):
+            return self._stream(messages, kwargs)
         last_exc: BaseException | None = None
         for entry in self._entries:
             model, params = self._merged(entry, kwargs)
             try:
+                params["stream"] = False
                 return completion(model=model, messages=messages, **params)
             except LLMError as exc:
                 last_exc = exc
                 continue
         assert last_exc is not None
         raise last_exc
+
+    def _stream(self, messages: Any, kwargs: dict[str, Any]) -> Iterator[StreamingModelResponse]:
+        for index, entry in enumerate(self._entries):
+            model, params = self._merged(entry, kwargs)
+            params["stream"] = True
+            try:
+                # HTTP starts on first iteration. Commit to one provider as
+                # soon as any chunk is delivered, including tool fragments.
+                stream = cast(
+                    Iterator[StreamingModelResponse], completion(model=model, messages=messages, **params)
+                )
+                first = next(stream, None)
+                if first is None:
+                    raise APIError(f"{model} returned an empty stream")
+            except LLMError:
+                if index == len(self._entries) - 1:
+                    raise
+                continue
+            try:
+                yield first
+                yield from stream
+            finally:
+                close = getattr(stream, "close", None)
+                if close is not None:
+                    close()
+            return
 
     def embedding(
         self,

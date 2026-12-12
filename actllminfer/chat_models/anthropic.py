@@ -33,7 +33,7 @@ from ..messages import (
 )
 from ..outputs import ChatGeneration, ChatGenerationChunk, ChatResult
 from ..utils import SecretStr, filter_none, get_from_env_or_arg, get_optional_env
-
+from ._streaming import iter_events
 
 _DEFAULT_API_VERSION = "2023-06-01"
 
@@ -97,6 +97,8 @@ class ChatAnthropic(BaseChatModel):
         return headers
 
     def _build_payload(self, messages: list[BaseMessage], stream: bool, **kwargs: Any) -> dict[str, Any]:
+        # Messages supplies usage by default and rejects OpenAI stream_options.
+        kwargs.pop("stream_options", None)
         system_text, body = self._split_system(messages)
         payload: dict[str, Any] = {
             "model": kwargs.pop("model", self.model),
@@ -231,9 +233,14 @@ class ChatAnthropic(BaseChatModel):
         try:
             current_tool_calls: dict[int, ToolCall] = {}
             current_tool_args_buf: dict[int, str] = {}
-            for event in self._iter_sse(response):
+            usage: dict[str, Any] = {}
+            for event in iter_events(response, self.PROVIDER_NAME):
+                if event is None:
+                    break
                 etype = event.get("type")
-                if etype == "content_block_start":
+                if etype == "message_start":
+                    usage.update((event.get("message") or {}).get("usage") or {})
+                elif etype == "content_block_start":
                     block = event.get("content_block") or {}
                     if block.get("type") == "tool_use":
                         idx = event.get("index", 0)
@@ -265,28 +272,18 @@ class ChatAnthropic(BaseChatModel):
                         "stop_reason": delta.get("stop_reason"),
                         "stop_sequence": delta.get("stop_sequence"),
                     })
+                    # Output counts in message_delta are cumulative.
+                    usage.update(event.get("usage") or {})
+                    if usage:
+                        info["usage"] = dict(usage)
                     if info:
                         yield ChatGenerationChunk(message=AIMessageChunk(content=""), generation_info=info)
                 elif etype == "message_stop":
-                    return
+                    break
+            if current_tool_calls:
+                raise APIConnectionError("anthropic stream ended during a tool call")
         finally:
             response.close()
-
-    @staticmethod
-    def _iter_sse(response: requests.Response) -> Iterator[dict[str, Any]]:
-        for raw_line in response.iter_lines(decode_unicode=True):
-            if not raw_line:
-                continue
-            line = raw_line.strip()
-            if not line.startswith("data:"):
-                continue
-            data = line[5:].strip()
-            if not data:
-                continue
-            try:
-                yield json.loads(data)
-            except json.JSONDecodeError:
-                continue
 
     # ------------------------------------------------------------------ #
     # Response parsing

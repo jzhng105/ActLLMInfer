@@ -258,10 +258,10 @@ def test_estimate_cost_bills_the_whole_request_at_the_tier_rate(monkeypatch):
 
 
 def test_bundled_table_keeps_tiers_and_inclusive_providers():
-    pro = get_price("gemini/gemini-2.5-pro")
+    pro = get_price("gemini/gemini-3.1-pro-preview")
     assert pro.context_tiers and pro.context_tiers[0].above_tokens == 200_000
     assert get_price("xai/grok-4.20").threshold_inclusive
-    assert get_price("dashscope/qwen3-max") is not None
+    assert get_price("dashscope/qwen3.7-max") is not None
 
 
 # ---------------------------------------------------------------------------

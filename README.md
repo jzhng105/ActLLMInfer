@@ -26,10 +26,10 @@ from actllminfer.pricing import get_price, estimate_cost
 
 get_price("anthropic/claude-sonnet-4-6")      # ModelPrice(input_per_mtok=3.0, output_per_mtok=15.0, ...)
 get_price("glm-4.6").provider                 # "zhipuai" (inferred, like init_chat_model)
-estimate_cost("openai/gpt-5-mini", prompt_tokens=1200, completion_tokens=300)  # 0.0009
+estimate_cost("openai/gpt-5.4-mini", prompt_tokens=1200, completion_tokens=300)  # 0.00225
 ```
 
-Long-context pricing is kept too. Gemini 2.5 Pro, for example, costs more
+Long-context pricing is kept too. Gemini 3.1 Pro Preview, for example, costs more
 once a prompt passes 200k tokens, and Alibaba's Qwen models price by input
 range. Providers bill the whole request at the tier its prompt reaches, so
 `estimate_cost` does the same (`get_price(...).rates_for(prompt_tokens)`
@@ -53,7 +53,9 @@ models have no entry and `get_price` returns `None`.
 pip install -e .
 ```
 
-The only required dependency is `requests`. `httpx` is optional (for users who want async transports later).
+The runtime dependencies are `requests` and `typing-extensions`. The async
+helpers use worker threads. Install `pip install -e '.[dev]'` to run
+`python -m pytest -q` and work with the optional `httpx` dependency.
 
 ## Quick start
 
@@ -95,17 +97,39 @@ print(resp.usage["total_tokens"])
 objects:
 
 ```python
-for chunk in completion(model="kimi/moonshot-v1-8k", messages="Tell me a joke", stream=True):
-    delta = chunk.choices[0].delta
-    if delta.get("content"):
-        print(delta.content, end="", flush=True)
+from actllminfer import completion
+
+model = "openai/gpt-5.4-mini"
+for chunk in completion(model=model, messages="Tell me a joke", stream=True,
+                        stream_options={"include_usage": True}):
+    for choice in chunk.choices:
+        print(choice.delta.get("content", ""), end="", flush=True)
+    if chunk.get("usage"):
+        print(chunk.usage.total_tokens, chunk.usage.estimate_cost(model))
 ```
+
+OpenAI can send a final usage chunk with empty `choices`. Only request
+`include_usage` on endpoints that support it. Anthropic reports usage
+automatically. Its original counts are preserved alongside normalized
+`prompt_tokens`, `completion_tokens` and `total_tokens`. Use the latest
+usage snapshot, since counts can be cumulative. The list-price estimate
+returns `None` for missing counts, unknown prices or cache writes.
+
+For OpenAI-compatible tool streams, `choice.delta.tool_calls` preserves the
+provider's argument fragments. Group by choice index and tool index before
+parsing. With `llm.stream()`, inspect `chunk.tool_call_deltas` for fragments
+and `chunk.message.tool_calls` for assembled calls at completion. Check
+for malformed arguments under `_raw` before executing a tool. Final callbacks
+receive one generation per choice and provider usage in `result.llm_output`
+when available.
 
 Per-call generation knobs (`temperature`, `max_tokens`, `tools`,
 `response_format`, `seed`, `stop`, …) are forwarded to the provider.
 Constructor-time arguments (`api_key`, `base_url`, `organization`,
 `request_timeout`, `default_headers`, `extra_body`, …) build (and cache)
-the underlying client.
+the underlying client. Chat and embedding clients each use a process-wide
+cache of up to 128 entries. Call `reset_client_cache()` after rotating
+environment credentials.
 
 An `embedding()` counterpart and `async` variants (`acompletion`,
 `aembedding`) are provided too:
@@ -119,8 +143,12 @@ print(vecs.data[0].embedding[:4])
 resp = await acompletion(model="anthropic/claude-sonnet-4-6", messages="Hi")
 ```
 
-A primary-with-fallbacks `Router` retries on transient errors so a
-rate-limited primary transparently falls through to the next provider:
+`Router` tries the next configured model on an `LLMError`. For streaming,
+the first delivered chunk commits to that provider, even for an empty
+delta. Later failures propagate to the caller. Set credentials on each
+provider entry or through its own environment variable. Shared arguments
+apply to every attempt. For early exit, use `stream.close()` or
+`await stream.aclose()` between reads.
 
 ```python
 from actllminfer import Router

@@ -11,12 +11,12 @@ Examples::
 
     get_price("anthropic/claude-sonnet-4-6").output_per_mtok   # 15.0
     get_price("glm-4.6")             # provider inferred from the model name
-    get_price("kimi:kimi-k2.5")      # same separators as completion()
-    estimate_cost("openai/gpt-5-mini", prompt_tokens=1200, completion_tokens=300)
+    get_price("kimi:kimi-k2.6")      # same separators as completion()
+    estimate_cost("openai/gpt-5.4-mini", prompt_tokens=1200, completion_tokens=300)
 
 Long-context pricing is all-or-nothing per request, as providers bill it:
-once the prompt crosses a tier's threshold (e.g. 200k tokens on Gemini 2.5
-Pro), every token in the request is billed at that tier's rates.
+once the prompt crosses a tier's threshold (e.g. 200k tokens on Gemini 3.1
+Pro Preview), every token in the request is billed at that tier's rates.
 :func:`estimate_cost` applies this; :meth:`ModelPrice.rates_for` exposes it.
 
 Models served through NVIDIA NIM or Hugging Face have no entry: neither
@@ -155,7 +155,7 @@ def get_price(
 ) -> Optional[ModelPrice]:
     """The list price for `model`, or None if the table has no entry.
 
-    `model` may carry a provider (``"openai/gpt-5.5"``, ``"kimi:kimi-k2.5"``);
+    `model` may carry a provider (``"openai/gpt-5.5"``, ``"kimi:kimi-k2.6"``);
     otherwise `provider` is used, or inferred from the model name the same
     way :func:`actllminfer.init_chat_model` does. Model ids match
     case-insensitively (``minimax-m2.5`` finds ``MiniMax-M2.5``).

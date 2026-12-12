@@ -128,7 +128,7 @@ class AIMessageChunk(AIMessage):
 
         final = None
         for chunk in llm.stream(messages):
-            final = chunk if final is None else final + chunk
+            final = chunk.message if final is None else final + chunk.message
     """
 
     type: str = field(default="assistant", init=False, repr=False)
@@ -144,6 +144,10 @@ class AIMessageChunk(AIMessage):
             right = other.content if isinstance(other.content, list) else [other.content]
             merged_content = [*left, *right]
         merged_kwargs = {**self.additional_kwargs, **other.additional_kwargs}
+        if "reasoning_content" in self.additional_kwargs and "reasoning_content" in other.additional_kwargs:
+            merged_kwargs["reasoning_content"] = (
+                self.additional_kwargs["reasoning_content"] + other.additional_kwargs["reasoning_content"]
+            )
         merged_calls = _merge_tool_calls(self.tool_calls, other.tool_calls)
         return AIMessageChunk(
             content=merged_content,

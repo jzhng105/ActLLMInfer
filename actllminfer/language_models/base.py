@@ -11,9 +11,9 @@ from abc import abstractmethod
 from typing import Any, Iterator, Sequence
 
 from ..callbacks import BaseCallbackHandler, CallbackManager
-from ..exceptions import APIConnectionError, RateLimitError
+from ..exceptions import APIConnectionError, APIError, RateLimitError
 from ..messages import AIMessage, AIMessageChunk, BaseMessage, MessageLike, coerce_messages
-from ..outputs import ChatGeneration, ChatGenerationChunk, ChatResult
+from ..outputs import ChatGenerationChunk, ChatResult, _StreamAccumulator
 from ..runnables import Runnable
 from ..utils import retry_call
 
@@ -108,28 +108,25 @@ class BaseChatModel(Runnable):
         messages = coerce_messages(input)
         cb = CallbackManager([*self.callbacks, *(callbacks or [])])
         cb.on_llm_start({"model": self.model, "type": type(self).__name__}, messages, **kwargs)
-        accumulated: AIMessageChunk | None = None
+        accumulated = _StreamAccumulator() if cb.handlers else None
+        received = False
         try:
             for chunk in self._stream(messages, **kwargs):
-                accumulated = chunk.message if accumulated is None else accumulated + chunk.message
-                cb.on_llm_new_token(chunk.text, chunk=chunk)
+                received = True
+                if accumulated is not None:
+                    accumulated.add(chunk)
+                    if not chunk.generation_info.get("usage_only"):
+                        cb.on_llm_new_token(chunk.text, chunk=chunk)
                 yield chunk
+            if not received:
+                raise APIError(f"{self.model} returned an empty stream")
+        except GeneratorExit:
+            raise
         except BaseException as exc:
             cb.on_llm_error(exc)
             raise
         if accumulated is not None:
-            final = ChatResult(
-                generations=[
-                    ChatGeneration(
-                        message=AIMessage(
-                            content=accumulated.content,
-                            additional_kwargs=accumulated.additional_kwargs,
-                            tool_calls=accumulated.tool_calls,
-                        )
-                    )
-                ]
-            )
-            cb.on_llm_end(final)
+            cb.on_llm_end(accumulated.result())
 
     def batch(self, inputs, **kwargs: Any) -> list[AIMessage]:  # type: ignore[override]
         return [self.invoke(i, **kwargs) for i in inputs]

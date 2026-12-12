@@ -456,3 +456,221 @@ def test_supported_provider_lists_include_expected_names():
     assert "openai" in chat and "anthropic" in chat and "kimi" in chat
     emb = supported_embedding_providers()
     assert "openai" in emb and "zhipuai" in emb
+
+
+# Streaming protocol and callback regression tests
+
+def _events(*events):
+    return _FakeResponse(200, "", lines=[
+        "data: " + json.dumps(event, ensure_ascii=False) for event in events
+    ] + ["data: [DONE]"])
+
+
+def _choice(index=0, finish=None, **delta):
+    return {"index": index, "delta": delta, "finish_reason": finish}
+
+
+def _fragment(slot, args, name=None):
+    fragment = {"index": slot, "function": {"arguments": args}}
+    if name:
+        fragment.update(id=f"call-{slot}", type="function")
+        fragment["function"]["name"] = name
+    return fragment
+
+
+def test_stream_keeps_interleaved_fragments_and_assembles_callbacks(monkeypatch):
+    from unittest.mock import Mock
+
+    first = [_fragment(1, '{"b":', "second"), _fragment(0, '{"a":', "first")]
+    second = [_fragment(0, "1}"), _fragment(1, "2}")]
+    recorder = _Recorder(_events(
+        {"choices": [_choice(tool_calls=first), _choice(1, content="other")]},
+        {"choices": [_choice(tool_calls=second), _choice(1, finish="stop")]},
+        {"choices": [_choice(finish="tool_calls")]},
+        {"choices": [], "usage": {"prompt_tokens": 3, "completion_tokens": 4, "total_tokens": 7}},
+    ))
+    monkeypatch.setattr(openai_compat.requests, "post", recorder)
+    handler = Mock()
+    chunks = list(completion(
+        "openai/test", "hi", api_key="fixture", stream=True, n=2,
+        callbacks=[handler], stream_options={"include_usage": True},
+    ))
+    assert recorder.calls[0]["json"]["stream_options"] == {"include_usage": True}
+    assert [c.choices[0].index for c in chunks[:-1]] == [0, 1, 0, 1, 0]
+    assert [choice.delta.tool_calls for c in chunks for choice in c.choices
+            if "tool_calls" in choice.delta] == [first, second]
+    assert chunks[-1].choices == [] and chunks[-1].usage.total_tokens == 7
+    assert handler.on_llm_new_token.call_count == 5
+    handler.on_llm_end.assert_called_once()
+    result = handler.on_llm_end.call_args.args[0]
+    assert result.llm_output["usage"] == chunks[-1].usage
+    assert result.generations[1].text == "other"
+    assert result.generations[0].generation_info["finish_reason"] == "tool_calls"
+    assert [(call.id, call.name, call.args) for call in result.message.tool_calls] == [
+        ("call-0", "first", {"a": 1}), ("call-1", "second", {"b": 2}),
+    ]
+
+
+@pytest.mark.parametrize("tail,expected", [('1}', {"x": 1}), ("bad", {"_raw": '{"x":bad'})])
+def test_direct_stream_flushes_tools_on_done(monkeypatch, tail, expected):
+    from actllminfer import ChatOpenAI
+
+    response = _events(
+        {"choices": [_choice(tool_calls=[_fragment(0, '{"x":', "f")])]},
+        {"choices": [_choice(tool_calls=[_fragment(0, tail)])]},
+    )
+    monkeypatch.setattr(openai_compat.requests, "post", _Recorder(response))
+    chunks = list(ChatOpenAI(api_key="fixture").stream("hi"))
+    assert not any(c.message.tool_calls for c in chunks[:-1])
+    assert chunks[-1].message.tool_calls[0].args == expected
+
+
+def test_anthropic_usage_snapshots_are_cumulative(monkeypatch):
+    from unittest.mock import Mock
+
+    initial = {"input_tokens": 3, "cache_read_input_tokens": 5,
+               "cache_creation_input_tokens": 2, "output_tokens": 1}
+    final = {**initial, "output_tokens": 7}
+    recorder = _Recorder([
+        _events(
+            {"type": "message_start", "message": {"usage": initial}},
+            {"type": "content_block_delta", "delta": {"type": "text_delta", "text": "hi"}},
+            {"type": "message_delta", "delta": {"stop_reason": "end_turn"}, "usage": {"output_tokens": 7}},
+            {"type": "message_stop"},
+        ),
+        _FakeResponse(200, {"content": [{"type": "text", "text": "hi"}], "usage": final}),
+    ])
+    monkeypatch.setattr(anthropic_module.requests, "post", recorder)
+    handler = Mock()
+    chunks = list(completion("anthropic/test", "hi", api_key="fixture", stream=True,
+                             stream_options={"include_usage": True}, callbacks=[handler]))
+    assert "stream_options" not in recorder.calls[0]["json"]
+    assert chunks[-1].choices[0].finish_reason == "end_turn"
+    usage = chunks[-1].usage
+    assert usage == completion("anthropic/test", "hi", api_key="fixture").usage
+    assert (usage.prompt_tokens, usage.completion_tokens, usage.total_tokens) == (10, 7, 17)
+    assert usage.prompt_tokens_details["cached_tokens"] == 5
+    assert handler.on_llm_end.call_args.args[0].llm_output["usage"] == final
+
+
+@pytest.mark.parametrize("primary", [
+    _FakeResponse(429, "busy"), _events(), _events({"error": {"message": "unavailable"}}),
+])
+def test_router_stream_fallback_before_delivery(monkeypatch, primary):
+    recorder = _Recorder([primary, _events({"choices": [_choice(content="ok")]})])
+    monkeypatch.setattr(openai_compat.requests, "post", recorder)
+    router = Router(["openai/a", "openai/b"], default_params={"api_key": "fixture", "stream": True})
+    stream = router.completion("hi")
+    assert recorder.calls == []
+    chunks = list(stream)
+    assert [call["json"]["model"] for call in recorder.calls] == ["a", "b"]
+    assert chunks[0].model == "b" and chunks[0].choices[0].delta.content == "ok"
+
+
+def test_router_stream_propagates_last_error(monkeypatch):
+    recorder = _Recorder([_FakeResponse(429, "busy"), _FakeResponse(503, "offline")])
+    monkeypatch.setattr(openai_compat.requests, "post", recorder)
+    with pytest.raises(APIError, match="offline"):
+        list(Router(["openai/a", "openai/b"]).completion("hi", api_key="fixture", stream=True))
+    assert len(recorder.calls) == 2
+
+
+@pytest.mark.parametrize("after_first", [True, False])
+def test_router_handles_read_failure_without_replay(monkeypatch, after_first):
+    from unittest.mock import Mock
+    from actllminfer import APIConnectionError
+
+    def interrupted():
+        if after_first:
+            yield 'data: {"choices":[{"delta":{"content":"你好"}}]}'.encode()
+        raise openai_compat.requests.ConnectionError("disconnected")
+
+    primary = _events()
+    primary.iter_lines = interrupted
+    primary.close = Mock()
+    recorder = _Recorder([primary, _events({"choices": [_choice(content="backup")]})])
+    monkeypatch.setattr(openai_compat.requests, "post", recorder)
+    stream = Router(["openai/a", "openai/b"]).completion("hi", api_key="fixture", stream=True)
+    if after_first:
+        assert next(stream).choices[0].delta.content == "你好"
+        with pytest.raises(APIConnectionError):
+            next(stream)
+        assert len(recorder.calls) == 1
+    else:
+        assert next(stream).choices[0].delta.content == "backup"
+    primary.close.assert_called_once()
+
+
+def test_router_close_after_first_chunk_releases_response(monkeypatch):
+    from unittest.mock import Mock
+
+    response = _events({"choices": [_choice(content="first")]}, {"choices": [_choice(content="last")]})
+    response.close = Mock()
+    recorder = _Recorder(response)
+    monkeypatch.setattr(openai_compat.requests, "post", recorder)
+    stream = Router(["openai/a", "openai/b"]).completion("hi", api_key="fixture", stream=True)
+    next(stream)
+    stream.close()
+    response.close.assert_called_once()
+    assert len(recorder.calls) == 1
+
+
+@pytest.mark.parametrize("kind", ["chat", "embedding"])
+def test_client_cache_evicts_least_recently_used(monkeypatch, kind):
+    from actllminfer import unified
+
+    monkeypatch.setattr(unified, "_CLIENT_CACHE_LIMIT", 2)
+    get = unified._get_chat_client if kind == "chat" else unified._get_embedding_client
+    params = {"api_key": "fixture"}
+    a, b = get("openai", "a", params), get("openai", "b", params)
+    assert get("openai", "a", params) is a
+    get("openai", "c", params)
+    assert get("openai", "a", params) is a
+    assert get("openai", "b", params) is not b
+
+
+def test_usage_cost_respects_cached_tokens_and_unpriced_writes():
+    from actllminfer import Usage
+    from actllminfer.pricing import estimate_cost
+
+    model = "anthropic/claude-sonnet-4-6"
+    usage = Usage.from_provider({"input_tokens": 5, "output_tokens": 10, "cache_read_input_tokens": 20})
+    expected = estimate_cost(model, 25, 10, cached_prompt_tokens=20)
+    assert expected is not None
+    assert usage.estimate_cost(model) == pytest.approx(expected)
+    assert Usage(prompt_tokens=25, completion_tokens=10, prompt_cache_hit_tokens=20).estimate_cost(
+        model
+    ) == pytest.approx(expected)
+    assert usage.estimate_cost("openai/missing") is None
+    assert Usage(prompt_tokens=2).estimate_cost(model) is None
+    usage.cache_creation_input_tokens = 1
+    assert usage.estimate_cost(model) is None
+
+
+def test_async_close_after_usage_bearing_chunk(monkeypatch):
+    from unittest.mock import Mock
+
+    response = _events({"choices": [_choice(content="ok")], "usage": {"total_tokens": 5}})
+    response.close = Mock()
+    monkeypatch.setattr(openai_compat.requests, "post", _Recorder(response))
+
+    async def consume():
+        stream = await acompletion("openai/test", "hi", api_key="fixture", stream=True)
+        chunk = await stream.__anext__()
+        assert chunk.usage.total_tokens == 5
+        await stream.aclose()
+
+    asyncio.run(consume())
+    response.close.assert_called_once()
+
+
+def test_cutoff_during_tool_call_is_not_a_completed_call(monkeypatch):
+    from actllminfer import APIConnectionError, ChatOpenAI
+
+    response = _events({"choices": [_choice(tool_calls=[_fragment(0, '{"x":', "f")])]})
+    response._lines.pop()  # EOF without [DONE] or a finish reason
+    monkeypatch.setattr(openai_compat.requests, "post", _Recorder(response))
+    stream = ChatOpenAI(api_key="fixture").stream("hi")
+    assert next(stream).message.tool_calls == []
+    with pytest.raises(APIConnectionError):
+        next(stream)

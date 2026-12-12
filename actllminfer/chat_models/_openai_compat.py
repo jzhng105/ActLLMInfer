@@ -9,6 +9,7 @@ you only override ``DEFAULT_BASE_URL`` and the env-var name for the API key.
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass, field
 from typing import Any, Iterator, Sequence
 
 import requests
@@ -28,6 +29,32 @@ from ..messages import (
 )
 from ..outputs import ChatGeneration, ChatGenerationChunk, ChatResult
 from ..utils import SecretStr, filter_none, get_from_env_or_arg, get_optional_env
+from ._streaming import iter_events
+
+
+@dataclass
+class _PendingCall:
+    id: str = ""
+    name: str = ""
+    arguments: list[str] = field(default_factory=list)
+
+    def append(self, delta: dict[str, Any]) -> None:
+        function = delta.get("function") or {}
+        self.id = delta.get("id") or self.id
+        self.name = function.get("name") or self.name
+        fragment = function.get("arguments")
+        if fragment is not None:
+            self.arguments.append(fragment if isinstance(fragment, str) else json.dumps(fragment))
+
+    def finish(self) -> ToolCall:
+        raw = "".join(self.arguments)
+        try:
+            args = json.loads(raw) if raw else {}
+        except json.JSONDecodeError:
+            args = {"_raw": raw}
+        if not isinstance(args, dict):
+            args = {"_raw": raw}
+        return ToolCall(id=self.id, name=self.name, args=args)
 
 
 class OpenAICompatibleChat(BaseChatModel):
@@ -137,11 +164,33 @@ class OpenAICompatibleChat(BaseChatModel):
     def _stream(self, messages: list[BaseMessage], **kwargs: Any) -> Iterator[ChatGenerationChunk]:
         payload = self._build_payload(messages, stream=True, **kwargs)
         response = self._post(payload, stream=True)
+        # Clients are shared. Keep each request's partial calls isolated by
+        # choice index and then by tool index (ids often occur just once).
+        pending: dict[int, dict[int, _PendingCall]] = {}
         try:
-            for chunk in self._iter_sse(response):
-                parsed = self._parse_stream_chunk(chunk)
-                if parsed is not None:
-                    yield parsed
+            for event in iter_events(response, self.PROVIDER_NAME):
+                if event is None:
+                    # Some compatible endpoints omit finish_reason.
+                    for index, calls in pending.items():
+                        if calls:
+                            yield self._parse_stream_choice({}, index, calls, flush=True)
+                    return
+                choices = event.get("choices") or []
+                usage = event.get("usage")
+                if not choices and usage:
+                    yield ChatGenerationChunk(
+                        message=AIMessageChunk(content=""),
+                        generation_info={"usage": usage, "usage_only": True},
+                    )
+                for position, choice in enumerate(choices):
+                    index = choice.get("index", position)
+                    calls = pending.setdefault(index, {})
+                    chunk = self._parse_stream_choice(choice, index, calls)
+                    if usage and position == 0:
+                        chunk.generation_info["usage"] = usage
+                    yield chunk
+            if any(pending.values()):
+                raise APIConnectionError(f"{self.PROVIDER_NAME} stream ended during a tool call")
         finally:
             response.close()
 
@@ -164,22 +213,6 @@ class OpenAICompatibleChat(BaseChatModel):
             raise APIConnectionError(f"{self.PROVIDER_NAME} connection failed: {exc}") from exc
         self._raise_for_status(response)
         return response
-
-    @staticmethod
-    def _iter_sse(response: requests.Response) -> Iterator[dict[str, Any]]:
-        for raw_line in response.iter_lines(decode_unicode=True):
-            if not raw_line:
-                continue
-            line = raw_line.strip()
-            if not line.startswith("data:"):
-                continue
-            data = line[5:].strip()
-            if data == "[DONE]":
-                return
-            try:
-                yield json.loads(data)
-            except json.JSONDecodeError:
-                continue
 
     def _raise_for_status(self, response: requests.Response) -> None:
         if 200 <= response.status_code < 300:
@@ -245,29 +278,32 @@ class OpenAICompatibleChat(BaseChatModel):
             out.append(ToolCall(id=tc.get("id", ""), name=fn.get("name", ""), args=args))
         return out
 
-    def _parse_stream_chunk(self, data: dict[str, Any]) -> ChatGenerationChunk | None:
-        choices = data.get("choices") or []
-        if not choices:
-            return None
-        choice = choices[0]
+    @staticmethod
+    def _parse_stream_choice(
+        choice: dict[str, Any], index: int, calls: dict[int, _PendingCall], *, flush: bool = False
+    ) -> ChatGenerationChunk:
         delta = choice.get("delta") or {}
-        content = delta.get("content") or ""
-        additional: dict[str, Any] = {}
+        fragments = delta.get("tool_calls") or []
+        for position, fragment in enumerate(fragments):
+            slot = fragment.get("index", position)
+            if slot not in calls:
+                calls[slot] = _PendingCall()
+            calls[slot].append(fragment)
+
+        message = AIMessageChunk(content=delta.get("content") or "")
         if delta.get("reasoning_content"):
-            additional["reasoning_content"] = delta["reasoning_content"]
-        tool_calls: list[ToolCall] = []
-        for tc in delta.get("tool_calls") or []:
-            fn = tc.get("function") or {}
-            args_str = fn.get("arguments", "")
-            try:
-                args = json.loads(args_str) if isinstance(args_str, str) and args_str else {}
-            except json.JSONDecodeError:
-                args = {"_raw": args_str}
-            tool_calls.append(ToolCall(id=tc.get("id") or "", name=fn.get("name") or "", args=args))
-        chunk_msg = AIMessageChunk(content=content, additional_kwargs=additional, tool_calls=tool_calls)
+            message.additional_kwargs["reasoning_content"] = delta["reasoning_content"]
+        reason = choice.get("finish_reason")
+        if reason is not None or flush:
+            message.tool_calls = [calls[i].finish() for i in sorted(calls)]
+            calls.clear()
+        info = {"finish_reason": reason, "index": index}
+        if flush:
+            info["assembly_only"] = True
         return ChatGenerationChunk(
-            message=chunk_msg,
-            generation_info={"finish_reason": choice.get("finish_reason")},
+            message=message,
+            generation_info=info,
+            tool_call_deltas=fragments,
         )
 
 
