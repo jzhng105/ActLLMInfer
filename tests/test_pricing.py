@@ -8,7 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from actllminfer.pricing import ContextTier, ModelPrice, PriceTable, estimate_cost, get_price, load_prices
+from actllminfer.pricing import (
+    ContextTier, ModelPrice, PriceTable, estimate_cost, get_lifecycle, get_price, load_prices,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -46,7 +48,7 @@ def test_providers_with_a_client_are_marked():
 
 def test_bundled_file_matches_what_the_script_writes():
     raw = json.loads((ROOT / "actllminfer" / "data" / "model_prices.json").read_text())
-    assert raw["schema_version"] == 2
+    assert raw["schema_version"] == 3
     assert raw["source"].startswith("https://")  # never a local path
     assert update_prices.dumps(raw) == (ROOT / "actllminfer" / "data" / "model_prices.json").read_text()
 
@@ -100,6 +102,42 @@ def test_get_price_resolves_provider_spellings(table, spec, provider, model):
     assert (price.provider, price.model) == (provider, model)
 
 
+def test_get_lifecycle(tmp_path, monkeypatch):
+    old = update_prices.build(
+        {"gpt-5.5": _entry("openai", 5, 30), "gpt-4o": _entry("openai", 2.5, 10),
+         "o3": _entry("openai", 2, 8, deprecation_date="2027-01-01")},
+        as_of="2026-10-22", source="t",
+    )
+    new = update_prices.build(
+        {"gpt-5.5": _entry("openai", 5, 30), "o3": _entry("openai", 2, 8, deprecation_date="2027-01-01"),
+         "o1": _entry("openai", 15, 60, deprecation_date="2026-07-01")},
+        as_of="2026-12-12", source="t", previous=old,
+    )
+    path = tmp_path / "prices.json"
+    path.write_text(update_prices.dumps(new))
+    table = load_prices(str(path))
+    assert get_lifecycle("openai/gpt-5.5", table=table).status == "active"
+    o3 = get_lifecycle("o3", provider="openai", table=table)
+    assert (o3.status, o3.deprecation_date, o3.callable) == ("deprecated", "2027-01-01", True)
+    o1 = get_lifecycle("openai/o1", table=table)
+    assert (o1.status, o1.callable) == ("retired", False)
+    gpt4o = get_lifecycle("openai/gpt-4o", table=table)
+    assert (gpt4o.status, gpt4o.last_listed, gpt4o.callable) == ("delisted", "2026-10-22", None)
+    assert get_price("openai/gpt-4o", table=table) is None  # unpriced, yet not retired
+    assert get_lifecycle("openai/never-heard-of-it", table=table) is None
+
+
+def test_bundled_table_records_retirements():
+    table = load_prices()
+    assert table.retired, "schema 3 tables record retired models"
+    listed = {(m.provider, m.model.lower()) for m in table.models}
+    for r in (*table.retired, *table.delisted):
+        assert (r.provider, r.model.lower()) not in listed, r
+    for r in table.retired:
+        assert r.deprecation_date and r.deprecation_date < table.as_of, r
+    assert {m.lifecycle for m in table.models} <= {"active", "deprecated"}
+
+
 def test_get_price_unknown_and_unpriced_models(table):
     assert get_price("openai/gpt-0", table=table) is None
     assert get_price("nvidia/meta/llama-3.3-70b-instruct", table=table) is None
@@ -150,9 +188,53 @@ def test_build_drops_models_past_their_deprecation_date():
         as_of="2026-10-22",
         source="test",
     )
-    assert [(m["model"], m.get("deprecation_date")) for m in built["models"]] == [
-        ("claude-sonnet-4-5", "2026-11-30")
+    assert [(m["model"], m.get("deprecation_date"), m["lifecycle"]) for m in built["models"]] == [
+        ("claude-sonnet-4-5", "2026-11-30", "deprecated")
     ]
+    # Retirement is recorded, not just a missing entry.
+    assert built["retired"] == [{
+        "provider": "deepseek", "model": "deepseek-chat",
+        "deprecation_date": "2026-07-24", "litellm_key": "deepseek/deepseek-chat",
+    }]
+    assert built["delisted"] == []
+
+
+def test_a_model_that_vanishes_without_a_date_is_delisted_not_retired():
+    old = update_prices.build(
+        {"gpt-5.5": _entry("openai", 5, 30), "gpt-5-mini": _entry("openai", 0.25, 2)},
+        as_of="2026-10-22", source="t",
+    )
+    new = update_prices.build({"gpt-5.5": _entry("openai", 5, 30)}, as_of="2026-12-12", source="t", previous=old)
+    assert new["retired"] == []
+    assert new["delisted"] == [
+        {"provider": "openai", "model": "gpt-5-mini", "last_listed": "2026-10-22", "litellm_key": "gpt-5-mini"}
+    ]
+    assert "delisted openai/gpt-5-mini: no longer in the upstream price data; status unknown" in (
+        update_prices.diff(old, new)
+    )
+    # It keeps its first last_listed date, and leaves the list if it comes back.
+    later = update_prices.build({"gpt-5.5": _entry("openai", 5, 30)}, as_of="2026-12-19", source="t", previous=new)
+    assert later["delisted"] == new["delisted"]
+    back = update_prices.build(
+        {"gpt-5.5": _entry("openai", 5, 30), "gpt-5-mini": _entry("openai", 0.25, 2)},
+        as_of="2026-12-26", source="t", previous=later,
+    )
+    assert back["delisted"] == [] and len(back["models"]) == 2
+
+
+def test_retirement_carries_forward_after_the_model_leaves_upstream():
+    old = update_prices.build(
+        {"gpt-5.5": _entry("openai", 5, 30), "gpt-5-mini": _entry("openai", 0.25, 2, deprecation_date="2026-12-11")},
+        as_of="2026-10-22", source="t",
+    )
+    assert [m["lifecycle"] for m in old["models"]] == ["deprecated", "active"]
+    retired = update_prices.build(
+        {"gpt-5.5": _entry("openai", 5, 30), "gpt-5-mini": _entry("openai", 0.25, 2, deprecation_date="2026-12-11")},
+        as_of="2026-12-12", source="t", previous=old,
+    )
+    assert "retired  openai/gpt-5-mini (deprecation date 2026-12-11)" in update_prices.diff(old, retired)
+    gone = update_prices.build({"gpt-5.5": _entry("openai", 5, 30)}, as_of="2026-12-19", source="t", previous=retired)
+    assert [r["model"] for r in gone["retired"]] == ["gpt-5-mini"] and gone["delisted"] == []
 
 
 def test_diff_reports_added_removed_and_repriced():

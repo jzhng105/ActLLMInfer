@@ -6,9 +6,20 @@ what calling the provider directly costs. Providers ActLLMInfer has a client
 for are marked with that client; the others (Google, xAI, Mistral, Cohere,
 Alibaba) are listed as reference prices for routers such as ActRouter.
 
-Models that disappear from the official route, or whose deprecation date
-has passed, are dropped and new ones are added, so re-running this script is
-how the table follows the providers.
+Re-running this script is how the table follows the providers: new models
+are added, and each model carries an explicit lifecycle so callers never have
+to guess why one is missing:
+
+* ``models[].lifecycle`` -- ``active``, or ``deprecated`` when the provider
+  has announced a deprecation date that has not passed yet (still callable);
+* ``retired`` -- models whose deprecation date has passed: the provider no
+  longer serves them. Only this list means "remove the model";
+* ``delisted`` -- models that were in the table and dropped out of the
+  upstream price data *without* a retirement date. Their status is unknown:
+  they may still be callable, they just have no price here any more.
+
+Records carry forward from the previous table, so a retired model that later
+disappears upstream stays retired rather than becoming "delisted".
 
     python scripts/update_prices.py                  # fetch LiteLLM main
     python scripts/update_prices.py --source prices.json
@@ -126,44 +137,108 @@ def _rates(e: dict[str, Any]) -> Optional[tuple[dict[str, float], list[dict[str,
     return {k: v for k, v in base.items() if v is not None}, tiers
 
 
-def build(litellm: dict[str, Any], as_of: str, source: str) -> dict[str, Any]:
+#: lifecycle states; see the module docstring
+LIFECYCLE = ("active", "deprecated", "retired", "delisted")
+
+
+def _official(key: str, e: dict[str, Any]) -> Optional[tuple[str, str]]:
+    """(our provider, model id) when `key` is a provider's official route."""
+    for provider, (lit_provider, prefix, _) in PROVIDERS.items():
+        if e.get("litellm_provider") != lit_provider:
+            continue
+        model = key[len(prefix):] if prefix and key.startswith(prefix) else key
+        if "/" in model:
+            return None  # another route's key that LiteLLM files under this provider
+        return provider, model
+    return None
+
+
+def build(
+    litellm: dict[str, Any],
+    as_of: str,
+    source: str,
+    previous: Optional[dict[str, Any]] = None,
+) -> dict[str, Any]:
+    """The table for `litellm`'s data as of `as_of`.
+
+    `previous` is the table this one replaces: models it listed that are now
+    neither listed nor retired become ``delisted``, and its ``retired`` and
+    ``delisted`` records carry forward until the model is listed again.
+    """
     models: dict[tuple[str, str], dict[str, Any]] = {}
+    retired: dict[tuple[str, str], dict[str, Any]] = {}
+
+    def prefer(store: dict[tuple[str, str], dict[str, Any]], entry: dict[str, Any], key: str, prefix: str) -> None:
+        existing = store.get((entry["provider"], entry["model"].lower()))
+        # Prefer the prefixed key ("deepseek/deepseek-chat") over a bare alias.
+        if existing is None or (prefix and key.startswith(prefix)):
+            store[(entry["provider"], entry["model"].lower())] = entry
+
     for key, e in litellm.items():
         if not isinstance(e, dict) or e.get("mode") != "chat":
+            continue
+        route = _official(key, e)
+        if route is None:
+            continue
+        provider, model = route
+        prefix = PROVIDERS[provider][1]
+        deprecation = str(e["deprecation_date"]) if e.get("deprecation_date") else None
+        if deprecation and deprecation < as_of:
+            # Listed upstream, but past its deprecation date: no longer callable.
+            prefer(retired, {"provider": provider, "model": model,
+                             "deprecation_date": deprecation, "litellm_key": key}, key, prefix)
             continue
         priced = _rates(e)
         if priced is None:
             continue
         base, tiers = priced
-        if e.get("deprecation_date") and str(e["deprecation_date"]) < as_of:
-            continue  # retired: listed upstream, but no longer callable
-        for provider, (lit_provider, prefix, _) in PROVIDERS.items():
-            if e.get("litellm_provider") != lit_provider:
-                continue
-            model = key[len(prefix):] if prefix and key.startswith(prefix) else key
-            if "/" in model:
-                break  # another route's key that LiteLLM files under this provider
-            entry = {
-                "provider": provider,
-                "model": model,
-                **base,
-                "context_tiers": tiers or None,
-                "context_window": e.get("max_input_tokens"),
-                "max_output_tokens": e.get("max_output_tokens"),
-                "supports_tools": bool(e.get("supports_function_calling")),
-                "supports_vision": bool(e.get("supports_vision")),
-                "supports_reasoning": bool(e.get("supports_reasoning")),
-                "deprecation_date": e.get("deprecation_date"),
-                "litellm_key": key,
+        entry = {
+            "provider": provider,
+            "model": model,
+            **base,
+            "context_tiers": tiers or None,
+            "context_window": e.get("max_input_tokens"),
+            "max_output_tokens": e.get("max_output_tokens"),
+            "supports_tools": bool(e.get("supports_function_calling")),
+            "supports_vision": bool(e.get("supports_vision")),
+            "supports_reasoning": bool(e.get("supports_reasoning")),
+            "deprecation_date": deprecation,
+            "lifecycle": "deprecated" if deprecation else "active",
+            "litellm_key": key,
+        }
+        entry = {k: v for k, v in entry.items() if v is not None}
+        prefer(models, entry, key, prefix)
+
+    previous = previous or {}
+    for r in previous.get("retired") or ():
+        k = (r["provider"], r["model"].lower())
+        if k not in models:
+            retired.setdefault(k, r)
+    delisted: dict[tuple[str, str], dict[str, Any]] = {}
+    for r in previous.get("delisted") or ():
+        k = (r["provider"], r["model"].lower())
+        if k not in models and k not in retired:
+            delisted[k] = r
+    for m in previous.get("models") or ():
+        k = (m["provider"], m["model"].lower())
+        if k not in models and k not in retired and k not in delisted:
+            delisted[k] = {
+                "provider": m["provider"],
+                "model": m["model"],
+                "last_listed": previous.get("as_of"),
+                "litellm_key": m.get("litellm_key"),
             }
-            entry = {k: v for k, v in entry.items() if v is not None}
-            existing = models.get((provider, model.lower()))
-            # Prefer the prefixed key ("deepseek/deepseek-chat") over a bare alias.
-            if existing is None or (prefix and key.startswith(prefix)):
-                models[(provider, model.lower())] = entry
-            break
+    for k in list(retired):
+        if k in models:  # listed again (a deprecation date was withdrawn)
+            del retired[k]
+
+    def clean(records: dict[tuple[str, str], dict[str, Any]]) -> list[dict[str, Any]]:
+        return [{f: v for f, v in records[k].items() if v is not None} for k in sorted(records)]
+
     return {
-        "schema_version": 2,  # 2: context_tiers, providers.*.threshold_inclusive
+        # 2: context_tiers, providers.*.threshold_inclusive
+        # 3: models[].lifecycle, retired, delisted
+        "schema_version": 3,
         "as_of": as_of,
         "source": source,
         "providers": {
@@ -175,6 +250,8 @@ def build(litellm: dict[str, Any], as_of: str, source: str) -> dict[str, Any]:
             for name, (lit, _, client) in PROVIDERS.items()
         },
         "models": [models[k] for k in sorted(models)],
+        "retired": clean(retired),
+        "delisted": clean(delisted),
     }
 
 
@@ -187,8 +264,23 @@ def diff(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
     for field in ("schema_version", "providers"):
         if old.get(field) != new.get(field):
             lines.append(f"format   {field} changed")
+    def records(table: dict[str, Any], kind: str) -> dict[str, dict[str, Any]]:
+        return {f"{r['provider']}/{r['model']}": r for r in table.get(kind) or ()}
+
+    retired, delisted = records(new, "retired"), records(new, "delisted")
     lines += [f"added    {k}" for k in sorted(set(after) - set(before))]
-    lines += [f"removed  {k}" for k in sorted(set(before) - set(after))]
+    for k in sorted(set(before) - set(after)):
+        if k in retired:
+            lines.append(f"retired  {k} (deprecation date {retired[k].get('deprecation_date')})")
+        elif k in delisted:
+            lines.append(f"delisted {k}: no longer in the upstream price data; status unknown")
+        else:
+            lines.append(f"removed  {k}")
+    for kind in ("retired", "delisted"):
+        old_r, new_r = records(old, kind), records(new, kind)
+        unexplained = {k for k in set(old_r) ^ set(new_r) if k not in before}
+        if unexplained or any(old_r[k] != new_r[k] for k in set(old_r) & set(new_r)):
+            lines.append(f"records  {kind}: {len(old_r)} -> {len(new_r)}")
     # Every stored field counts: a cache-rate, tier, context-window,
     # deprecation-date or capability change must reach the table too.
     for k in sorted(set(before) & set(after)):
@@ -225,7 +317,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     out = Path(args.output)
     old = json.loads(out.read_text()) if out.exists() else {}
     # The data always names the upstream table, even when built from a local copy of it.
-    new = build(litellm, args.as_of, LITELLM_URL)
+    new = build(litellm, args.as_of, LITELLM_URL, previous=old)
     changes = diff(old, new)
     for line in changes:
         print(line)
