@@ -45,7 +45,7 @@ mistaken for a retirement:
 | `active` | `models[]` | Listed with a price |
 | `deprecated` | `models[]` | Listed, with an announced deprecation date that has not passed; still callable |
 | `retired` | `retired[]` | Past its deprecation date; the provider no longer serves it |
-| `delisted` | `delisted[]` | Dropped out of the upstream price data with no retirement date; status unknown, no price |
+| `delisted` | `delisted[]` | Dropped out of the upstream price data before any retirement date passed; status unknown, no price. Keeps its announced deprecation date and becomes `retired` once it passes |
 
 ```python
 from actllminfer.pricing import get_lifecycle

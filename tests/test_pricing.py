@@ -378,3 +378,34 @@ def test_diff_names_the_changed_field():
         {"gpt-5.5": _entry("openai", 5, 30, cache_read_input_token_cost=5e-7)}, as_of="2026-10-22", source="t"
     )
     assert update_prices.diff(old, new) == ["changed  openai/gpt-5.5: cache_read_per_mtok None -> 0.5"]
+
+
+def test_a_dated_model_that_leaves_upstream_still_retires_on_its_date():
+    listed = update_prices.build(
+        {"gpt-5.5": _entry("openai", 5, 30), "gpt-x": _entry("openai", 1, 2, deprecation_date="2026-12-20")},
+        as_of="2026-12-01", source="t",
+    )
+    gone = update_prices.build({"gpt-5.5": _entry("openai", 5, 30)}, as_of="2026-12-12", source="t", previous=listed)
+    assert gone["delisted"] == [{
+        "provider": "openai", "model": "gpt-x", "last_listed": "2026-12-01",
+        "deprecation_date": "2026-12-20", "litellm_key": "gpt-x",
+    }]
+    later = update_prices.build({"gpt-5.5": _entry("openai", 5, 30)}, as_of="2027-01-10", source="t", previous=gone)
+    assert later["delisted"] == []
+    assert later["retired"] == [
+        {"provider": "openai", "model": "gpt-x", "deprecation_date": "2026-12-20", "litellm_key": "gpt-x"}
+    ]
+    # Leaving upstream after the date passed retires it at once.
+    late = update_prices.build({"gpt-5.5": _entry("openai", 5, 30)}, as_of="2027-01-10", source="t", previous=listed)
+    assert [r["model"] for r in late["retired"]] == ["gpt-x"] and late["delisted"] == []
+
+
+def test_provider_prefix_resolves_for_a_provider_with_only_records(tmp_path):
+    old = update_prices.build({"gpt-test": _entry("openai", 1, 2), "claude-x": _entry("anthropic", 1, 2)},
+                              as_of="2026-10-22", source="t")
+    new = update_prices.build({"claude-x": _entry("anthropic", 1, 2)}, as_of="2026-12-12", source="t", previous=old)
+    path = tmp_path / "prices.json"
+    path.write_text(update_prices.dumps(new))
+    table = load_prices(str(path))
+    assert get_lifecycle("openai/gpt-test", table=table).status == "delisted"
+    assert get_price("openai/gpt-test", table=table) is None
