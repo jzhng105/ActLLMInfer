@@ -15,8 +15,10 @@ to guess why one is missing:
 * ``retired`` -- models whose deprecation date has passed: the provider no
   longer serves them. Only this list means "remove the model";
 * ``delisted`` -- models that were in the table and dropped out of the
-  upstream price data *without* a retirement date. Their status is unknown:
-  they may still be callable, they just have no price here any more.
+  upstream price data before any retirement date passed. Their status is
+  unknown: they may still be callable, they just have no price here any
+  more. A delisted model keeps the deprecation date it was listed with, and
+  moves to ``retired`` once that date passes.
 
 Records carry forward from the previous table, so a retired model that later
 disappears upstream stays retired rather than becoming "delisted".
@@ -226,8 +228,14 @@ def build(
                 "provider": m["provider"],
                 "model": m["model"],
                 "last_listed": previous.get("as_of"),
+                # An announced date outlives the listing: it is what retires the model.
+                "deprecation_date": m.get("deprecation_date"),
                 "litellm_key": m.get("litellm_key"),
             }
+    for k, r in list(delisted.items()):
+        if r.get("deprecation_date") and str(r["deprecation_date"]) < as_of:
+            del delisted[k]
+            retired[k] = {f: r.get(f) for f in ("provider", "model", "deprecation_date", "litellm_key")}
     for k in list(retired):
         if k in models:  # listed again (a deprecation date was withdrawn)
             del retired[k]

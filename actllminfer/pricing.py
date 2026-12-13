@@ -158,6 +158,13 @@ def _index(table: PriceTable) -> dict[tuple[str, str], ModelPrice]:
 
 
 @lru_cache(maxsize=8)
+def _known_providers(table: PriceTable) -> frozenset[str]:
+    """Providers with a priced model or a lifecycle record: a provider whose
+    last priced model retired is still recognised in ``provider/model``."""
+    return frozenset(m.provider for m in (*table.models, *table.retired, *table.delisted))
+
+
+@lru_cache(maxsize=8)
 def _records(table: PriceTable) -> dict[tuple[str, str], Lifecycle]:
     return {(r.provider, r.model.lower()): r for r in (*table.delisted, *table.retired)}
 
@@ -208,7 +215,7 @@ def _split(spec: str, provider: Optional[str], table: PriceTable) -> tuple[Optio
     if provider is None:
         for sep in (":", "/"):
             head, _, tail = spec.partition(sep)
-            if tail and _ALIASES.get(head.lower(), head.lower()) in table.providers():
+            if tail and _ALIASES.get(head.lower(), head.lower()) in _known_providers(table):
                 return _ALIASES.get(head.lower(), head.lower()), tail
         provider = _infer_provider(spec)
     if provider is None:
