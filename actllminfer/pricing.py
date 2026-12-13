@@ -21,6 +21,17 @@ Pro Preview), every token in the request is billed at that tier's rates.
 
 Models served through NVIDIA NIM or Hugging Face have no entry: neither
 publishes per-token list prices, so :func:`get_price` returns ``None``.
+
+A missing price is not a retirement. :func:`get_lifecycle` says which it is::
+
+    get_lifecycle("gpt-5.5").status          # "active"
+    get_lifecycle("gpt-5-mini").status       # "retired": past its deprecation date
+    get_lifecycle("some-model")              # None: the table never listed it
+
+``deprecated`` models have an announced deprecation date that has not passed
+and are still callable; ``delisted`` models dropped out of the upstream price
+data without a retirement date, so whether they are still callable is unknown.
+Only ``retired`` means the provider no longer serves the model.
 """
 
 from __future__ import annotations
@@ -71,6 +82,8 @@ class ModelPrice:
     supports_vision: bool = False
     supports_reasoning: bool = False
     deprecation_date: Optional[str] = None
+    #: "active", or "deprecated" when a deprecation date is announced
+    lifecycle: str = "active"
     #: long-context tiers, ascending by threshold
     context_tiers: tuple[ContextTier, ...] = ()
     #: the provider bills a tier once the prompt *reaches* its threshold
@@ -94,13 +107,42 @@ class ModelPrice:
 
 
 @dataclass(frozen=True)
+class Lifecycle:
+    """Where a model stands with its provider, as far as the table knows."""
+
+    provider: str
+    model: str
+    #: "active", "deprecated", "retired" or "delisted"
+    status: str
+    deprecation_date: Optional[str] = None
+    #: for "delisted": the table date it was last listed with a price
+    last_listed: Optional[str] = None
+
+    @property
+    def callable(self) -> Optional[bool]:
+        """True if the provider serves it, False if retired, None if unknown."""
+        return {"active": True, "deprecated": True, "retired": False}.get(self.status)
+
+
+@dataclass(frozen=True)
 class PriceTable:
     as_of: str
     source: str
     models: tuple[ModelPrice, ...]
+    #: models past their deprecation date (schema 3; empty in older tables)
+    retired: tuple[Lifecycle, ...] = ()
+    #: models that left the upstream price data without a retirement date
+    delisted: tuple[Lifecycle, ...] = ()
 
     def get(self, provider: str, model: str) -> Optional[ModelPrice]:
         return _index(self).get((provider, model.lower()))
+
+    def lifecycle(self, provider: str, model: str) -> Optional[Lifecycle]:
+        key = (provider, model.lower())
+        price = _index(self).get(key)
+        if price is not None:
+            return Lifecycle(price.provider, price.model, price.lifecycle, price.deprecation_date)
+        return _records(self).get(key)
 
     def for_provider(self, provider: str) -> list[ModelPrice]:
         provider = _ALIASES.get(provider.lower(), provider.lower())
@@ -113,6 +155,24 @@ class PriceTable:
 @lru_cache(maxsize=8)
 def _index(table: PriceTable) -> dict[tuple[str, str], ModelPrice]:
     return {(m.provider, m.model.lower()): m for m in table.models}
+
+
+@lru_cache(maxsize=8)
+def _records(table: PriceTable) -> dict[tuple[str, str], Lifecycle]:
+    return {(r.provider, r.model.lower()): r for r in (*table.delisted, *table.retired)}
+
+
+def _lifecycle_records(payload: dict[str, Any], kind: str) -> tuple[Lifecycle, ...]:
+    return tuple(
+        Lifecycle(
+            provider=r["provider"],
+            model=r["model"],
+            status=kind,
+            deprecation_date=r.get("deprecation_date"),
+            last_listed=r.get("last_listed"),
+        )
+        for r in payload.get(kind) or ()
+    )
 
 
 def _parse(payload: dict[str, Any]) -> PriceTable:
@@ -129,7 +189,13 @@ def _parse(payload: dict[str, Any]) -> PriceTable:
         )
         for m in payload.get("models", [])
     )
-    return PriceTable(as_of=str(payload.get("as_of", "")), source=str(payload.get("source", "")), models=models)
+    return PriceTable(
+        as_of=str(payload.get("as_of", "")),
+        source=str(payload.get("source", "")),
+        models=models,
+        retired=_lifecycle_records(payload, "retired"),
+        delisted=_lifecycle_records(payload, "delisted"),
+    )
 
 
 @lru_cache(maxsize=1)
@@ -168,6 +234,24 @@ def get_price(
     return matches[0] if len(matches) == 1 else None
 
 
+def get_lifecycle(
+    model: str, provider: Optional[str] = None, table: Optional[PriceTable] = None
+) -> Optional[Lifecycle]:
+    """Where `model` stands: listed (``active``/``deprecated``), ``retired``
+    or ``delisted``; None if the table has never recorded it. Takes the same
+    spellings as :func:`get_price`."""
+    table = table or load_prices()
+    name, spec = _split(model, provider, table)
+    if name is not None:
+        return table.lifecycle(name, spec)
+    found = {
+        (r.provider, r.model.lower())
+        for r in (*table.models, *table.retired, *table.delisted)
+        if r.model.lower() == spec.lower()
+    }
+    return table.lifecycle(*found.pop()) if len(found) == 1 else None
+
+
 def estimate_cost(
     model: str,
     prompt_tokens: int,
@@ -194,4 +278,7 @@ def estimate_cost(
     ) / 1_000_000
 
 
-__all__ = ["ContextTier", "ModelPrice", "PriceTable", "estimate_cost", "get_price", "load_prices"]
+__all__ = [
+    "ContextTier", "Lifecycle", "ModelPrice", "PriceTable",
+    "estimate_cost", "get_lifecycle", "get_price", "load_prices",
+]

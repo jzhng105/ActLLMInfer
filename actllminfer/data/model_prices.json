@@ -1,5 +1,5 @@
 {
- "schema_version": 2,
+ "schema_version": 3,
  "as_of": "2026-12-12",
  "source": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
  "providers": {
@@ -71,6 +71,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/deepseek-v4-flash-0731"
   },
   {
@@ -84,6 +85,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/deepseek-v4-pro"
   },
   {
@@ -97,6 +99,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/deepseek-v4-pro-0813"
   },
   {
@@ -110,6 +113,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/deepseek-v4.1-flash"
   },
   {
@@ -123,6 +127,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/deepseek-v4.1-flash-1017"
   },
   {
@@ -136,6 +141,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/glm-5.1"
   },
   {
@@ -149,6 +155,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/glm-5.2"
   },
   {
@@ -162,6 +169,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/glm-5.2-fast-preview"
   },
   {
@@ -175,6 +183,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/glm-5.3"
   },
   {
@@ -188,6 +197,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/kimi-k2.7-code"
   },
   {
@@ -201,6 +211,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/kimi-k3"
   },
   {
@@ -214,6 +225,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/kimi-k3.1-pro"
   },
   {
@@ -226,6 +238,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen-coder"
   },
   {
@@ -248,6 +261,7 @@
    "supports_vision": false,
    "supports_reasoning": true,
    "deprecation_date": "2027-03-01",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen-flash"
   },
   {
@@ -268,6 +282,7 @@
    "supports_vision": false,
    "supports_reasoning": true,
    "deprecation_date": "2027-03-01",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen-flash-2025-07-28"
   },
   {
@@ -282,6 +297,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2027-03-01",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen-max"
   },
   {
@@ -304,6 +320,7 @@
    "supports_vision": false,
    "supports_reasoning": true,
    "deprecation_date": "2027-03-01",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen-plus"
   },
   {
@@ -317,6 +334,7 @@
    "supports_vision": false,
    "supports_reasoning": true,
    "deprecation_date": "2027-03-01",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen-plus-2025-01-25"
   },
   {
@@ -330,6 +348,7 @@
    "supports_vision": false,
    "supports_reasoning": true,
    "deprecation_date": "2027-03-01",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen-plus-2025-04-28"
   },
   {
@@ -343,6 +362,7 @@
    "supports_vision": false,
    "supports_reasoning": true,
    "deprecation_date": "2027-03-01",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen-plus-2025-07-14"
   },
   {
@@ -363,6 +383,7 @@
    "supports_vision": false,
    "supports_reasoning": true,
    "deprecation_date": "2027-03-01",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen-plus-2025-12-01"
   },
   {
@@ -383,6 +404,7 @@
    "supports_vision": false,
    "supports_reasoning": true,
    "deprecation_date": "2027-03-01",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen-plus-latest"
   },
   {
@@ -417,6 +439,7 @@
    "supports_vision": false,
    "supports_reasoning": true,
    "deprecation_date": "2027-03-01",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen3-coder-flash"
   },
   {
@@ -447,6 +470,7 @@
    "supports_vision": false,
    "supports_reasoning": true,
    "deprecation_date": "2027-03-01",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen3-coder-flash-2025-07-28"
   },
   {
@@ -475,6 +499,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-03-01",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen3-vl-plus"
   },
   {
@@ -488,6 +513,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-03-01",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen3.5-flash"
   },
   {
@@ -501,6 +527,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-03-01",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen3.5-flash-2026-02-23"
   },
   {
@@ -521,6 +548,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-01-19",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen3.5-plus"
   },
   {
@@ -541,6 +569,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-01-19",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen3.5-plus-2026-02-15"
   },
   {
@@ -561,6 +590,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-01-19",
+   "lifecycle": "deprecated",
    "litellm_key": "dashscope/qwen3.5-plus-2026-04-20"
   },
   {
@@ -580,6 +610,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen3.6-flash"
   },
   {
@@ -599,6 +630,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen3.6-flash-2026-04-16"
   },
   {
@@ -618,6 +650,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen3.6-plus"
   },
   {
@@ -637,6 +670,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen3.6-plus-2026-04-02"
   },
   {
@@ -664,6 +698,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen3.7-flash"
   },
   {
@@ -691,6 +726,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen3.7-flash-2026-07-15"
   },
   {
@@ -704,6 +740,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen3.7-max"
   },
   {
@@ -717,6 +754,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen3.7-max-2026-05-20"
   },
   {
@@ -730,6 +768,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen3.7-max-2026-06-08"
   },
   {
@@ -751,6 +790,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen3.7-plus"
   },
   {
@@ -772,6 +812,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen3.7-plus-2026-05-26"
   },
   {
@@ -785,6 +826,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen3.8-flash"
   },
   {
@@ -798,6 +840,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen3.8-max"
   },
   {
@@ -811,6 +854,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen3.8-omni-flash"
   },
   {
@@ -824,6 +868,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "dashscope/qwen4-max"
   },
   {
@@ -837,6 +882,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-fable-5"
   },
   {
@@ -850,6 +896,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-fable-5-1"
   },
   {
@@ -863,6 +910,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-fable-5-2"
   },
   {
@@ -876,6 +924,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-haiku-4-5"
   },
   {
@@ -889,6 +938,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-haiku-4-5-20251001"
   },
   {
@@ -910,6 +960,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-haiku-5-5"
   },
   {
@@ -923,6 +974,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-mythos-5"
   },
   {
@@ -936,6 +988,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-mythos-5-1"
   },
   {
@@ -949,6 +1002,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-mythos-5-2"
   },
   {
@@ -962,6 +1016,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-mythos-preview"
   },
   {
@@ -976,6 +1031,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-01-22",
+   "lifecycle": "deprecated",
    "litellm_key": "claude-opus-4-5"
   },
   {
@@ -990,6 +1046,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-01-22",
+   "lifecycle": "deprecated",
    "litellm_key": "claude-opus-4-5-20251101"
   },
   {
@@ -1003,6 +1060,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-opus-4-6"
   },
   {
@@ -1016,6 +1074,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-opus-4-6-20260205"
   },
   {
@@ -1029,6 +1088,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-opus-4-7"
   },
   {
@@ -1042,6 +1102,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-opus-4-7-20260416"
   },
   {
@@ -1055,6 +1116,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-opus-4-8"
   },
   {
@@ -1068,6 +1130,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-opus-5"
   },
   {
@@ -1081,6 +1144,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-opus-5-5"
   },
   {
@@ -1094,6 +1158,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-sonnet-4-6"
   },
   {
@@ -1107,6 +1172,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-sonnet-5"
   },
   {
@@ -1120,6 +1186,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "claude-sonnet-5-5"
   },
   {
@@ -1132,6 +1199,7 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "c4ai-aya-expanse-32b"
   },
   {
@@ -1144,6 +1212,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "command-a-03-2025"
   },
   {
@@ -1156,6 +1225,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "command-a-plus-05-2026"
   },
   {
@@ -1168,6 +1238,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "command-a-reasoning-08-2025"
   },
   {
@@ -1180,6 +1251,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "command-a-translate-08-2025"
   },
   {
@@ -1192,6 +1264,7 @@
    "supports_tools": false,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "command-a-vision-07-2025"
   },
   {
@@ -1204,6 +1277,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "command-r-08-2024"
   },
   {
@@ -1216,6 +1290,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "command-r-plus-08-2024"
   },
   {
@@ -1228,6 +1303,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "command-r7b-12-2024"
   },
   {
@@ -1240,6 +1316,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "north-mini-code-1.0"
   },
   {
@@ -1252,6 +1329,7 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "north-small-translate-1.0"
   },
   {
@@ -1265,6 +1343,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "deepseek/deepseek-coder"
   },
   {
@@ -1278,6 +1357,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "deepseek/deepseek-flash"
   },
   {
@@ -1291,6 +1371,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "deepseek/deepseek-r1"
   },
   {
@@ -1304,6 +1385,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "deepseek/deepseek-v3"
   },
   {
@@ -1317,6 +1399,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "deepseek/deepseek-v3.2"
   },
   {
@@ -1330,6 +1413,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "deepseek/deepseek-v4-pro"
   },
   {
@@ -1342,6 +1426,7 @@
    "supports_tools": false,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/deep-research-max-preview-04-2026"
   },
   {
@@ -1354,6 +1439,7 @@
    "supports_tools": false,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/deep-research-preview-04-2026"
   },
   {
@@ -1367,6 +1453,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-2.5-flash-lite"
   },
   {
@@ -1381,6 +1468,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2026-12-18",
+   "lifecycle": "deprecated",
    "litellm_key": "gemini/gemini-2.5-pro-preview-tts"
   },
   {
@@ -1394,6 +1482,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-3-flash-preview"
   },
   {
@@ -1408,6 +1497,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-05-07",
+   "lifecycle": "deprecated",
    "litellm_key": "gemini/gemini-3.1-flash-lite"
   },
   {
@@ -1429,6 +1519,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-3.1-pro-preview"
   },
   {
@@ -1450,6 +1541,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-3.1-pro-preview-customtools"
   },
   {
@@ -1463,6 +1555,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-3.5-flash"
   },
   {
@@ -1476,6 +1569,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-3.5-flash-lite"
   },
   {
@@ -1489,6 +1583,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-3.6-flash"
   },
   {
@@ -1502,6 +1597,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-3.7-flash"
   },
   {
@@ -1515,6 +1611,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-3.8-flash"
   },
   {
@@ -1529,6 +1626,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2026-12-15",
+   "lifecycle": "deprecated",
    "litellm_key": "gemini/gemini-4-argon"
   },
   {
@@ -1542,6 +1640,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-4-carbon"
   },
   {
@@ -1555,6 +1654,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-4-hydrogen"
   },
   {
@@ -1568,6 +1668,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-4-neon"
   },
   {
@@ -1587,6 +1688,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-exp-1114"
   },
   {
@@ -1606,6 +1708,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-exp-1206"
   },
   {
@@ -1619,6 +1722,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-flash-latest"
   },
   {
@@ -1632,6 +1736,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-flash-lite-latest"
   },
   {
@@ -1644,6 +1749,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-gemma-2-27b-it"
   },
   {
@@ -1656,6 +1762,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-gemma-2-9b-it"
   },
   {
@@ -1668,6 +1775,7 @@
    "supports_tools": false,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-omni-1.2-flash"
   },
   {
@@ -1689,6 +1797,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-pro-latest"
   },
   {
@@ -1702,6 +1811,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-robotics-er-2-preview"
   },
   {
@@ -1714,6 +1824,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemini-robotics-er-2-streaming-preview"
   },
   {
@@ -1733,6 +1844,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemma-3-27b-it"
   },
   {
@@ -1745,6 +1857,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemma-4-26b-a4b-it"
   },
   {
@@ -1757,6 +1870,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gemini/gemma-4-31b-it"
   },
   {
@@ -1769,6 +1883,7 @@
    "supports_tools": false,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gemini/genie-4"
   },
   {
@@ -1788,6 +1903,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gemini/learnlm-1.5-pro-experimental"
   },
   {
@@ -1800,6 +1916,7 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gemini/lyria-3-clip-preview"
   },
   {
@@ -1812,6 +1929,7 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gemini/lyria-3-pro-preview"
   },
   {
@@ -1824,6 +1942,7 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gemini/lyria-3.5"
   },
   {
@@ -1836,6 +1955,7 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gemini/lyria-3.5-clip-preview"
   },
   {
@@ -1848,6 +1968,7 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gemini/lyria-3.5-pro-preview"
   },
   {
@@ -1861,6 +1982,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2026-12-15",
+   "lifecycle": "deprecated",
    "litellm_key": "gemini/lyria-realtime-exp"
   },
   {
@@ -1874,6 +1996,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "minimax/MiniMax-M2"
   },
   {
@@ -1887,6 +2010,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "minimax/MiniMax-M2.1"
   },
   {
@@ -1900,6 +2024,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "minimax/MiniMax-M2.1-lightning"
   },
   {
@@ -1913,6 +2038,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "minimax/MiniMax-M2.5"
   },
   {
@@ -1926,6 +2052,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "minimax/MiniMax-M2.5-lightning"
   },
   {
@@ -1947,6 +2074,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "minimax/MiniMax-M3"
   },
   {
@@ -1959,6 +2087,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "minimax/MiniMax-M3.1-Flash"
   },
   {
@@ -1973,6 +2102,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2026-12-31",
+   "lifecycle": "deprecated",
    "litellm_key": "mistral/codestral-2508"
   },
   {
@@ -1987,6 +2117,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2026-12-31",
+   "lifecycle": "deprecated",
    "litellm_key": "mistral/codestral-latest"
   },
   {
@@ -2000,6 +2131,7 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "mistral/codestral-mamba-latest"
   },
   {
@@ -2013,6 +2145,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "mistral/deepseek-v4-1-flash-1017"
   },
   {
@@ -2025,6 +2158,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "mistral/glm-5-latest"
   },
   {
@@ -2037,6 +2171,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "mistral/labs-leanstral-1-5-1"
   },
   {
@@ -2050,6 +2185,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "mistral/ministral-14b-2512"
   },
   {
@@ -2063,6 +2199,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "mistral/ministral-14b-latest"
   },
   {
@@ -2076,6 +2213,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "mistral/ministral-3-14b-2512"
   },
   {
@@ -2089,6 +2227,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "mistral/ministral-3-3b-2512"
   },
   {
@@ -2102,6 +2241,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "mistral/ministral-3-8b-2512"
   },
   {
@@ -2115,6 +2255,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "mistral/ministral-3b-2512"
   },
   {
@@ -2128,6 +2269,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "mistral/ministral-3b-latest"
   },
   {
@@ -2141,6 +2283,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "mistral/ministral-8b-2512"
   },
   {
@@ -2154,6 +2297,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "mistral/ministral-8b-latest"
   },
   {
@@ -2167,6 +2311,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "mistral/mistral-code-agent-latest"
   },
   {
@@ -2181,6 +2326,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2026-12-31",
+   "lifecycle": "deprecated",
    "litellm_key": "mistral/mistral-code-fim-latest"
   },
   {
@@ -2195,6 +2341,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2026-12-31",
+   "lifecycle": "deprecated",
    "litellm_key": "mistral/mistral-code-latest"
   },
   {
@@ -2209,6 +2356,7 @@
    "supports_vision": true,
    "supports_reasoning": false,
    "deprecation_date": "2027-04-30",
+   "lifecycle": "deprecated",
    "litellm_key": "mistral/mistral-large-2512"
   },
   {
@@ -2222,6 +2370,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "mistral/mistral-large-3"
   },
   {
@@ -2235,6 +2384,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "mistral/mistral-large-4"
   },
   {
@@ -2248,6 +2398,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "mistral/mistral-large-4-0"
   },
   {
@@ -2261,6 +2412,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "mistral/mistral-large-latest"
   },
   {
@@ -2275,6 +2427,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-04-30",
+   "lifecycle": "deprecated",
    "litellm_key": "mistral/mistral-medium"
   },
   {
@@ -2289,6 +2442,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-04-30",
+   "lifecycle": "deprecated",
    "litellm_key": "mistral/mistral-medium-2604"
   },
   {
@@ -2303,6 +2457,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-04-30",
+   "lifecycle": "deprecated",
    "litellm_key": "mistral/mistral-medium-3"
   },
   {
@@ -2317,6 +2472,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-04-30",
+   "lifecycle": "deprecated",
    "litellm_key": "mistral/mistral-medium-3-5"
   },
   {
@@ -2331,6 +2487,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-04-30",
+   "lifecycle": "deprecated",
    "litellm_key": "mistral/mistral-medium-3.5"
   },
   {
@@ -2345,6 +2502,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-04-30",
+   "lifecycle": "deprecated",
    "litellm_key": "mistral/mistral-medium-latest"
   },
   {
@@ -2358,6 +2516,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "mistral/mistral-small"
   },
   {
@@ -2371,6 +2530,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "mistral/mistral-small-2603"
   },
   {
@@ -2384,6 +2544,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "mistral/mistral-small-latest"
   },
   {
@@ -2397,6 +2558,7 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "mistral/mistral-tiny"
   },
   {
@@ -2410,6 +2572,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "mistral/mistral-vibe-cli-fast"
   },
   {
@@ -2424,6 +2587,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-04-30",
+   "lifecycle": "deprecated",
    "litellm_key": "mistral/mistral-vibe-cli-latest"
   },
   {
@@ -2438,6 +2602,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-04-30",
+   "lifecycle": "deprecated",
    "litellm_key": "mistral/mistral-vibe-cli-with-tools"
   },
   {
@@ -2451,6 +2616,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "mistral/voxtral-small-2507"
   },
   {
@@ -2464,6 +2630,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "mistral/voxtral-small-latest"
   },
   {
@@ -2477,6 +2644,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "mistral/zai-glm-5"
   },
   {
@@ -2490,6 +2658,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "mistral/zai-glm-5-3"
   },
   {
@@ -2503,6 +2672,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "mistral/zai-glm-5-3-flash"
   },
   {
@@ -2516,6 +2686,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "mistral/zai-glm-5-4"
   },
   {
@@ -2529,6 +2700,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "mistral/zai-glm-latest"
   },
   {
@@ -2542,6 +2714,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "moonshot/kimi-k2.6"
   },
   {
@@ -2555,6 +2728,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "moonshot/kimi-k2.7-code"
   },
   {
@@ -2568,6 +2742,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "moonshot/kimi-k3"
   },
   {
@@ -2581,6 +2756,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "moonshot/kimi-k3.1-pro"
   },
   {
@@ -2594,6 +2770,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "moonshot/kimi-k3.1-pro-highspeed"
   },
   {
@@ -2607,6 +2784,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "chat-latest"
   },
   {
@@ -2628,6 +2806,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "daybreak-blue-latest"
   },
   {
@@ -2649,6 +2828,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "daybreak-red-latest"
   },
   {
@@ -2663,6 +2843,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-14",
+   "lifecycle": "deprecated",
    "litellm_key": "ft:gpt-4.1-2025-04-14"
   },
   {
@@ -2677,6 +2858,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-14",
+   "lifecycle": "deprecated",
    "litellm_key": "ft:gpt-4.1-mini-2025-04-14"
   },
   {
@@ -2691,6 +2873,7 @@
    "supports_vision": true,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-14",
+   "lifecycle": "deprecated",
    "litellm_key": "ft:gpt-4o-2024-08-06"
   },
   {
@@ -2704,6 +2887,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-14",
+   "lifecycle": "deprecated",
    "litellm_key": "ft:gpt-4o-2024-11-20"
   },
   {
@@ -2718,6 +2902,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-14",
+   "lifecycle": "deprecated",
    "litellm_key": "ft:gpt-4o-mini-2024-07-18"
   },
   {
@@ -2732,6 +2917,7 @@
    "supports_vision": true,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-14",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-4.1"
   },
   {
@@ -2746,6 +2932,7 @@
    "supports_vision": true,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-14",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-4.1-2025-04-14"
   },
   {
@@ -2760,6 +2947,7 @@
    "supports_vision": true,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-14",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-4.1-mini"
   },
   {
@@ -2774,6 +2962,7 @@
    "supports_vision": true,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-14",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-4.1-mini-2025-04-14"
   },
   {
@@ -2788,6 +2977,7 @@
    "supports_vision": true,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-14",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-4o"
   },
   {
@@ -2802,6 +2992,7 @@
    "supports_vision": true,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-14",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-4o-2024-08-06"
   },
   {
@@ -2816,6 +3007,7 @@
    "supports_vision": true,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-14",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-4o-2024-11-20"
   },
   {
@@ -2829,6 +3021,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-20",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-4o-audio-preview-2024-12-17"
   },
   {
@@ -2842,6 +3035,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-20",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-4o-audio-preview-2025-06-03"
   },
   {
@@ -2856,6 +3050,7 @@
    "supports_vision": true,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-14",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-4o-mini"
   },
   {
@@ -2870,6 +3065,7 @@
    "supports_vision": true,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-14",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-4o-mini-2024-07-18"
   },
   {
@@ -2883,6 +3079,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-20",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-4o-mini-audio-preview-2024-12-17"
   },
   {
@@ -2896,6 +3093,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gpt-4o-mini-search-preview"
   },
   {
@@ -2909,6 +3107,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gpt-4o-search-preview"
   },
   {
@@ -2922,6 +3121,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gpt-5-search-api"
   },
   {
@@ -2935,6 +3135,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gpt-5-search-api-2025-10-14"
   },
   {
@@ -2949,6 +3150,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-04-01",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-5.1"
   },
   {
@@ -2963,6 +3165,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-04-01",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-5.1-2025-11-13"
   },
   {
@@ -2976,6 +3179,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-5.2"
   },
   {
@@ -2989,6 +3193,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-5.2-2025-12-11"
   },
   {
@@ -3010,6 +3215,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-5.4"
   },
   {
@@ -3031,6 +3237,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-5.4-2026-03-05"
   },
   {
@@ -3044,6 +3251,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-5.4-mini"
   },
   {
@@ -3057,6 +3265,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-5.4-mini-2026-03-17"
   },
   {
@@ -3071,6 +3280,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-04-01",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-5.4-nano"
   },
   {
@@ -3085,6 +3295,7 @@
    "supports_vision": true,
    "supports_reasoning": true,
    "deprecation_date": "2027-04-01",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-5.4-nano-2026-03-17"
   },
   {
@@ -3106,6 +3317,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-5.5"
   },
   {
@@ -3127,6 +3339,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-5.5-2026-04-23"
   },
   {
@@ -3138,6 +3351,7 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-5.5-cyber"
   },
   {
@@ -3150,6 +3364,7 @@
    "supports_vision": false,
    "supports_reasoning": true,
    "deprecation_date": "2027-02-01",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-5.5-cyber-preview"
   },
   {
@@ -3171,6 +3386,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-5.6"
   },
   {
@@ -3192,6 +3408,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-5.6-cyber"
   },
   {
@@ -3213,6 +3430,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-5.6-luna"
   },
   {
@@ -3234,6 +3452,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-5.6-sol"
   },
   {
@@ -3255,6 +3474,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-5.6-terra"
   },
   {
@@ -3276,6 +3496,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-6-astra"
   },
   {
@@ -3297,6 +3518,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-6-astra-law"
   },
   {
@@ -3318,6 +3540,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-6-cyber"
   },
   {
@@ -3339,6 +3562,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-6-luna"
   },
   {
@@ -3360,6 +3584,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-6-rosalind"
   },
   {
@@ -3381,6 +3606,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-6-sol"
   },
   {
@@ -3402,6 +3628,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-6.1-sol"
   },
   {
@@ -3423,6 +3650,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-6.1-terra"
   },
   {
@@ -3444,6 +3672,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-6.2-astra"
   },
   {
@@ -3465,6 +3694,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-6.2-astra-law"
   },
   {
@@ -3486,6 +3716,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-6.2-sol"
   },
   {
@@ -3507,6 +3738,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "gpt-6.3-astra"
   },
   {
@@ -3520,6 +3752,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-20",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-audio"
   },
   {
@@ -3532,6 +3765,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gpt-audio-1.5"
   },
   {
@@ -3545,6 +3779,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-20",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-audio-2025-08-28"
   },
   {
@@ -3558,6 +3793,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-20",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-audio-mini"
   },
   {
@@ -3571,6 +3807,7 @@
    "supports_vision": false,
    "supports_reasoning": false,
    "deprecation_date": "2027-01-20",
+   "lifecycle": "deprecated",
    "litellm_key": "gpt-audio-mini-2025-12-15"
   },
   {
@@ -3582,6 +3819,7 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gpt-rosalind-discovery"
   },
   {
@@ -3593,6 +3831,7 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "gpt-rosalind-research"
   },
   {
@@ -3614,6 +3853,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20"
   },
   {
@@ -3635,6 +3875,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-0309"
   },
   {
@@ -3656,6 +3897,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-0309-non-reasoning"
   },
   {
@@ -3677,6 +3919,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-0309-reasoning"
   },
   {
@@ -3698,6 +3941,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-beta"
   },
   {
@@ -3719,6 +3963,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-beta-0309"
   },
   {
@@ -3740,6 +3985,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-beta-0309-non-reasoning"
   },
   {
@@ -3761,6 +4007,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-beta-0309-reasoning"
   },
   {
@@ -3782,6 +4029,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-beta-latest"
   },
   {
@@ -3803,6 +4051,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-beta-latest-non-reasoning"
   },
   {
@@ -3824,6 +4073,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-beta-latest-reasoning"
   },
   {
@@ -3845,6 +4095,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-beta-non-reasoning"
   },
   {
@@ -3866,6 +4117,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-beta-reasoning"
   },
   {
@@ -3887,6 +4139,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-experimental-beta-0304"
   },
   {
@@ -3908,6 +4161,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-experimental-beta-0304-non-reasoning"
   },
   {
@@ -3929,6 +4183,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-experimental-beta-0304-reasoning"
   },
   {
@@ -3950,6 +4205,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-experimental-beta-latest"
   },
   {
@@ -3971,6 +4227,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-experimental-beta-non-reasoning-latest"
   },
   {
@@ -3992,6 +4249,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-experimental-beta-reasoning-latest"
   },
   {
@@ -4013,6 +4271,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-non-reasoning"
   },
   {
@@ -4034,6 +4293,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-non-reasoning-gv2"
   },
   {
@@ -4055,6 +4315,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-non-reasoning-latest"
   },
   {
@@ -4076,6 +4337,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-reasoning"
   },
   {
@@ -4097,6 +4359,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-reasoning-gv2"
   },
   {
@@ -4118,6 +4381,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.20-reasoning-latest"
   },
   {
@@ -4139,6 +4403,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.3"
   },
   {
@@ -4160,6 +4425,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.3-latest"
   },
   {
@@ -4181,6 +4447,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.5"
   },
   {
@@ -4202,6 +4469,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.5-latest"
   },
   {
@@ -4223,6 +4491,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.6"
   },
   {
@@ -4244,6 +4513,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.6-latest"
   },
   {
@@ -4265,6 +4535,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.7"
   },
   {
@@ -4286,6 +4557,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-4.7-latest"
   },
   {
@@ -4307,6 +4579,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "xai/grok-build-latest"
   },
   {
@@ -4319,6 +4592,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-4-32b-0414-128k"
   },
   {
@@ -4331,6 +4605,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-4.5"
   },
   {
@@ -4343,6 +4618,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-4.5-air"
   },
   {
@@ -4355,6 +4631,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-4.5-airx"
   },
   {
@@ -4367,6 +4644,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-4.5-flash"
   },
   {
@@ -4379,6 +4657,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-4.5-x"
   },
   {
@@ -4391,6 +4670,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": false,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-4.5v"
   },
   {
@@ -4404,6 +4684,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-4.6"
   },
   {
@@ -4417,6 +4698,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-4.7"
   },
   {
@@ -4430,6 +4712,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-4.7-flash"
   },
   {
@@ -4443,6 +4726,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-5"
   },
   {
@@ -4456,6 +4740,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-5-code"
   },
   {
@@ -4469,6 +4754,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-5.1"
   },
   {
@@ -4482,6 +4768,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-5.2"
   },
   {
@@ -4495,6 +4782,7 @@
    "supports_tools": true,
    "supports_vision": false,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-5.3"
   },
   {
@@ -4508,6 +4796,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-5.3-flash"
   },
   {
@@ -4521,6 +4810,7 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-5.4"
   },
   {
@@ -4534,7 +4824,599 @@
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
+   "lifecycle": "active",
    "litellm_key": "zai/glm-5v-turbo"
   }
- ]
+ ],
+ "retired": [
+  {
+   "provider": "alibaba",
+   "model": "deepseek-v4-flash",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/deepseek-v4-flash"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen-plus-2025-07-28",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwen-plus-2025-07-28"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen-plus-2025-09-11",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwen-plus-2025-09-11"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen-turbo",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwen-turbo"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen-turbo-2024-11-01",
+   "deprecation_date": "2026-05-13",
+   "litellm_key": "dashscope/qwen-turbo-2024-11-01"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen-turbo-2025-04-28",
+   "deprecation_date": "2026-05-13",
+   "litellm_key": "dashscope/qwen-turbo-2025-04-28"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen-turbo-latest",
+   "deprecation_date": "2026-05-13",
+   "litellm_key": "dashscope/qwen-turbo-latest"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen3-30b-a3b",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwen3-30b-a3b"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen3-coder-plus",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwen3-coder-plus"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen3-coder-plus-2025-07-22",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwen3-coder-plus-2025-07-22"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen3-max",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwen3-max"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen3-max-2026-01-23",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwen3-max-2026-01-23"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen3-max-preview",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwen3-max-preview"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen3-next-80b-a3b-instruct",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwen3-next-80b-a3b-instruct"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen3-next-80b-a3b-thinking",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwen3-next-80b-a3b-thinking"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen3-vl-235b-a22b-instruct",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwen3-vl-235b-a22b-instruct"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen3-vl-235b-a22b-thinking",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwen3-vl-235b-a22b-thinking"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen3-vl-32b-instruct",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwen3-vl-32b-instruct"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwen3-vl-32b-thinking",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwen3-vl-32b-thinking"
+  },
+  {
+   "provider": "alibaba",
+   "model": "qwq-plus",
+   "deprecation_date": "2026-10-10",
+   "litellm_key": "dashscope/qwq-plus"
+  },
+  {
+   "provider": "anthropic",
+   "model": "claude-sonnet-4-5",
+   "deprecation_date": "2026-11-30",
+   "litellm_key": "claude-sonnet-4-5"
+  },
+  {
+   "provider": "anthropic",
+   "model": "claude-sonnet-4-5-20250929",
+   "deprecation_date": "2026-11-30",
+   "litellm_key": "claude-sonnet-4-5-20250929"
+  },
+  {
+   "provider": "deepseek",
+   "model": "deepseek-chat",
+   "deprecation_date": "2026-07-24",
+   "litellm_key": "deepseek/deepseek-chat"
+  },
+  {
+   "provider": "deepseek",
+   "model": "deepseek-reasoner",
+   "deprecation_date": "2026-07-24",
+   "litellm_key": "deepseek/deepseek-reasoner"
+  },
+  {
+   "provider": "deepseek",
+   "model": "deepseek-v4-flash",
+   "deprecation_date": "2026-09-10",
+   "litellm_key": "deepseek/deepseek-v4-flash"
+  },
+  {
+   "provider": "deepseek",
+   "model": "deepseek-v4-flash-vision-exp",
+   "deprecation_date": "2026-09-10",
+   "litellm_key": "deepseek/deepseek-v4-flash-vision-exp"
+  },
+  {
+   "provider": "google",
+   "model": "deep-research-pro-preview-12-2025",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "gemini/deep-research-pro-preview-12-2025"
+  },
+  {
+   "provider": "google",
+   "model": "gemini-2.5-computer-use-preview-10-2025",
+   "deprecation_date": "2026-07-28",
+   "litellm_key": "gemini/gemini-2.5-computer-use-preview-10-2025"
+  },
+  {
+   "provider": "google",
+   "model": "gemini-2.5-flash",
+   "deprecation_date": "2026-12-01",
+   "litellm_key": "gemini/gemini-2.5-flash"
+  },
+  {
+   "provider": "google",
+   "model": "gemini-2.5-pro",
+   "deprecation_date": "2026-12-01",
+   "litellm_key": "gemini/gemini-2.5-pro"
+  },
+  {
+   "provider": "google",
+   "model": "gemini-3.1-flash-lite-preview",
+   "deprecation_date": "2026-05-25",
+   "litellm_key": "gemini/gemini-3.1-flash-lite-preview"
+  },
+  {
+   "provider": "google",
+   "model": "gemini-omni-1.1-flash",
+   "deprecation_date": "2026-12-10",
+   "litellm_key": "gemini/gemini-omni-1.1-flash"
+  },
+  {
+   "provider": "google",
+   "model": "gemini-omni-flash-preview",
+   "deprecation_date": "2026-10-22",
+   "litellm_key": "gemini/gemini-omni-flash-preview"
+  },
+  {
+   "provider": "mistral",
+   "model": "devstral-latest",
+   "deprecation_date": "2026-07-31",
+   "litellm_key": "mistral/devstral-latest"
+  },
+  {
+   "provider": "mistral",
+   "model": "devstral-medium-latest",
+   "deprecation_date": "2026-07-31",
+   "litellm_key": "mistral/devstral-medium-latest"
+  },
+  {
+   "provider": "mistral",
+   "model": "devstral-small-latest",
+   "deprecation_date": "2026-03-31",
+   "litellm_key": "mistral/devstral-small-latest"
+  },
+  {
+   "provider": "mistral",
+   "model": "glm-5-2",
+   "deprecation_date": "2026-10-31",
+   "litellm_key": "mistral/glm-5-2"
+  },
+  {
+   "provider": "mistral",
+   "model": "labs-leanstral-1-5",
+   "deprecation_date": "2026-09-30",
+   "litellm_key": "mistral/labs-leanstral-1-5"
+  },
+  {
+   "provider": "mistral",
+   "model": "magistral-medium-latest",
+   "deprecation_date": "2026-07-31",
+   "litellm_key": "mistral/magistral-medium-latest"
+  },
+  {
+   "provider": "mistral",
+   "model": "magistral-small-latest",
+   "deprecation_date": "2026-07-31",
+   "litellm_key": "mistral/magistral-small-latest"
+  },
+  {
+   "provider": "mistral",
+   "model": "open-mistral-nemo",
+   "deprecation_date": "2026-07-31",
+   "litellm_key": "mistral/open-mistral-nemo"
+  },
+  {
+   "provider": "mistral",
+   "model": "pixtral-large-latest",
+   "deprecation_date": "2026-05-31",
+   "litellm_key": "mistral/pixtral-large-latest"
+  },
+  {
+   "provider": "mistral",
+   "model": "zai-glm-5-2",
+   "deprecation_date": "2026-10-31",
+   "litellm_key": "mistral/zai-glm-5-2"
+  },
+  {
+   "provider": "moonshot",
+   "model": "kimi-k2.5",
+   "deprecation_date": "2026-08-31",
+   "litellm_key": "moonshot/kimi-k2.5"
+  },
+  {
+   "provider": "moonshot",
+   "model": "moonshot-v1-128k",
+   "deprecation_date": "2026-08-31",
+   "litellm_key": "moonshot/moonshot-v1-128k"
+  },
+  {
+   "provider": "moonshot",
+   "model": "moonshot-v1-128k-vision-preview",
+   "deprecation_date": "2026-08-31",
+   "litellm_key": "moonshot/moonshot-v1-128k-vision-preview"
+  },
+  {
+   "provider": "moonshot",
+   "model": "moonshot-v1-32k",
+   "deprecation_date": "2026-08-31",
+   "litellm_key": "moonshot/moonshot-v1-32k"
+  },
+  {
+   "provider": "moonshot",
+   "model": "moonshot-v1-32k-vision-preview",
+   "deprecation_date": "2026-08-31",
+   "litellm_key": "moonshot/moonshot-v1-32k-vision-preview"
+  },
+  {
+   "provider": "moonshot",
+   "model": "moonshot-v1-8k",
+   "deprecation_date": "2026-08-31",
+   "litellm_key": "moonshot/moonshot-v1-8k"
+  },
+  {
+   "provider": "moonshot",
+   "model": "moonshot-v1-8k-vision-preview",
+   "deprecation_date": "2026-08-31",
+   "litellm_key": "moonshot/moonshot-v1-8k-vision-preview"
+  },
+  {
+   "provider": "moonshot",
+   "model": "moonshot-v1-auto",
+   "deprecation_date": "2026-08-31",
+   "litellm_key": "moonshot/moonshot-v1-auto"
+  },
+  {
+   "provider": "openai",
+   "model": "computer-use-preview",
+   "deprecation_date": "2026-07-23",
+   "litellm_key": "computer-use-preview"
+  },
+  {
+   "provider": "openai",
+   "model": "computer-use-preview-2025-03-11",
+   "deprecation_date": "2026-07-23",
+   "litellm_key": "computer-use-preview-2025-03-11"
+  },
+  {
+   "provider": "openai",
+   "model": "ft:gpt-3.5-turbo",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "ft:gpt-3.5-turbo"
+  },
+  {
+   "provider": "openai",
+   "model": "ft:gpt-3.5-turbo-0125",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "ft:gpt-3.5-turbo-0125"
+  },
+  {
+   "provider": "openai",
+   "model": "ft:gpt-3.5-turbo-0613",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "ft:gpt-3.5-turbo-0613"
+  },
+  {
+   "provider": "openai",
+   "model": "ft:gpt-3.5-turbo-1106",
+   "deprecation_date": "2026-09-28",
+   "litellm_key": "ft:gpt-3.5-turbo-1106"
+  },
+  {
+   "provider": "openai",
+   "model": "ft:gpt-4-0613",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "ft:gpt-4-0613"
+  },
+  {
+   "provider": "openai",
+   "model": "ft:gpt-4.1-nano-2025-04-14",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "ft:gpt-4.1-nano-2025-04-14"
+  },
+  {
+   "provider": "openai",
+   "model": "ft:o4-mini-2025-04-16",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "ft:o4-mini-2025-04-16"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-3.5-turbo",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "gpt-3.5-turbo"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-3.5-turbo-0125",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "gpt-3.5-turbo-0125"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-3.5-turbo-1106",
+   "deprecation_date": "2026-09-28",
+   "litellm_key": "gpt-3.5-turbo-1106"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-3.5-turbo-16k",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "gpt-3.5-turbo-16k"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-4",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "gpt-4"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-4-0613",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "gpt-4-0613"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-4-1106-preview",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "gpt-4-1106-preview"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-4-turbo",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "gpt-4-turbo"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-4-turbo-2024-04-09",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "gpt-4-turbo-2024-04-09"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-4.1-nano",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "gpt-4.1-nano"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-4.1-nano-2025-04-14",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "gpt-4.1-nano-2025-04-14"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-4o-2024-05-13",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "gpt-4o-2024-05-13"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-4o-mini-search-preview-2025-03-11",
+   "deprecation_date": "2026-07-23",
+   "litellm_key": "gpt-4o-mini-search-preview-2025-03-11"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-4o-search-preview-2025-03-11",
+   "deprecation_date": "2026-07-23",
+   "litellm_key": "gpt-4o-search-preview-2025-03-11"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-5",
+   "deprecation_date": "2026-12-11",
+   "litellm_key": "gpt-5"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-5-2025-08-07",
+   "deprecation_date": "2026-12-11",
+   "litellm_key": "gpt-5-2025-08-07"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-5-chat",
+   "deprecation_date": "2026-07-23",
+   "litellm_key": "gpt-5-chat"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-5-chat-latest",
+   "deprecation_date": "2026-07-23",
+   "litellm_key": "gpt-5-chat-latest"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-5-mini",
+   "deprecation_date": "2026-12-11",
+   "litellm_key": "gpt-5-mini"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-5-mini-2025-08-07",
+   "deprecation_date": "2026-12-11",
+   "litellm_key": "gpt-5-mini-2025-08-07"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-5-nano",
+   "deprecation_date": "2026-12-11",
+   "litellm_key": "gpt-5-nano"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-5-nano-2025-08-07",
+   "deprecation_date": "2026-12-11",
+   "litellm_key": "gpt-5-nano-2025-08-07"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-5.1-chat-latest",
+   "deprecation_date": "2026-07-23",
+   "litellm_key": "gpt-5.1-chat-latest"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-5.2-chat-latest",
+   "deprecation_date": "2026-08-10",
+   "litellm_key": "gpt-5.2-chat-latest"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-5.3-chat-latest",
+   "deprecation_date": "2026-08-10",
+   "litellm_key": "gpt-5.3-chat-latest"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-audio-mini-2025-10-06",
+   "deprecation_date": "2026-07-23",
+   "litellm_key": "gpt-audio-mini-2025-10-06"
+  },
+  {
+   "provider": "openai",
+   "model": "o1",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "o1"
+  },
+  {
+   "provider": "openai",
+   "model": "o1-2024-12-17",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "o1-2024-12-17"
+  },
+  {
+   "provider": "openai",
+   "model": "o3",
+   "deprecation_date": "2026-12-11",
+   "litellm_key": "o3"
+  },
+  {
+   "provider": "openai",
+   "model": "o3-2025-04-16",
+   "deprecation_date": "2026-12-11",
+   "litellm_key": "o3-2025-04-16"
+  },
+  {
+   "provider": "openai",
+   "model": "o3-mini",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "o3-mini"
+  },
+  {
+   "provider": "openai",
+   "model": "o3-mini-2025-01-31",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "o3-mini-2025-01-31"
+  },
+  {
+   "provider": "openai",
+   "model": "o4-mini",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "o4-mini"
+  },
+  {
+   "provider": "openai",
+   "model": "o4-mini-2025-04-16",
+   "deprecation_date": "2026-10-23",
+   "litellm_key": "o4-mini-2025-04-16"
+  },
+  {
+   "provider": "xai",
+   "model": "grok-build-0.1",
+   "deprecation_date": "2026-11-19",
+   "litellm_key": "xai/grok-build-0.1"
+  },
+  {
+   "provider": "xai",
+   "model": "grok-code-fast",
+   "deprecation_date": "2026-05-15",
+   "litellm_key": "xai/grok-code-fast"
+  },
+  {
+   "provider": "xai",
+   "model": "grok-code-fast-1",
+   "deprecation_date": "2026-05-15",
+   "litellm_key": "xai/grok-code-fast-1"
+  },
+  {
+   "provider": "xai",
+   "model": "grok-code-fast-1-0825",
+   "deprecation_date": "2026-05-15",
+   "litellm_key": "xai/grok-code-fast-1-0825"
+  }
+ ],
+ "delisted": []
 }

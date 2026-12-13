@@ -36,8 +36,25 @@ range. Providers bill the whole request at the tier its prompt reaches, so
 shows the rates).
 
 The table is regenerated from LiteLLM's price data, read at each provider's
-own route (never a reseller's). Models that disappear upstream or pass their
-deprecation date are dropped, and new ones are added:
+own route (never a reseller's). New models are added, and every model the
+table has seen keeps an explicit lifecycle, so a missing price is never
+mistaken for a retirement:
+
+| Status | Where | Meaning |
+| --- | --- | --- |
+| `active` | `models[]` | Listed with a price |
+| `deprecated` | `models[]` | Listed, with an announced deprecation date that has not passed; still callable |
+| `retired` | `retired[]` | Past its deprecation date; the provider no longer serves it |
+| `delisted` | `delisted[]` | Dropped out of the upstream price data with no retirement date; status unknown, no price |
+
+```python
+from actllminfer.pricing import get_lifecycle
+
+get_lifecycle("gpt-5-mini").status    # "retired"
+```
+
+Only `retired` means "stop routing to this model". Callers such as ActRouter
+should keep a `delisted` model, at its last known price, until it is retired.
 
 ```bash
 python scripts/update_prices.py            # rewrite actllminfer/data/model_prices.json
