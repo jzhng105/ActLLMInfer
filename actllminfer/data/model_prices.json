@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "as_of": "2026-12-12",
+ "as_of": "2026-12-21",
  "source": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
  "providers": {
   "openai": {
@@ -1467,7 +1467,7 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": false,
-   "deprecation_date": "2026-12-18",
+   "deprecation_date": "2027-01-30",
    "lifecycle": "deprecated",
    "litellm_key": "gemini/gemini-2.5-pro-preview-tts"
   },
@@ -1616,21 +1616,6 @@
   },
   {
    "provider": "google",
-   "model": "gemini-4-argon",
-   "input_per_mtok": 4.0,
-   "output_per_mtok": 20.0,
-   "cache_read_per_mtok": 0.2,
-   "context_window": 1048576,
-   "max_output_tokens": 1048576,
-   "supports_tools": true,
-   "supports_vision": true,
-   "supports_reasoning": true,
-   "deprecation_date": "2026-12-15",
-   "lifecycle": "deprecated",
-   "litellm_key": "gemini/gemini-4-argon"
-  },
-  {
-   "provider": "google",
    "model": "gemini-4-carbon",
    "input_per_mtok": 4.0,
    "output_per_mtok": 20.0,
@@ -1642,6 +1627,20 @@
    "supports_reasoning": true,
    "lifecycle": "active",
    "litellm_key": "gemini/gemini-4-carbon"
+  },
+  {
+   "provider": "google",
+   "model": "gemini-4-helium-eap",
+   "input_per_mtok": 1.5,
+   "output_per_mtok": 7.5,
+   "cache_read_per_mtok": 0.075,
+   "context_window": 1048576,
+   "max_output_tokens": 1048576,
+   "supports_tools": true,
+   "supports_vision": true,
+   "supports_reasoning": true,
+   "lifecycle": "active",
+   "litellm_key": "gemini/gemini-4-helium-eap"
   },
   {
    "provider": "google",
@@ -1764,6 +1763,20 @@
    "supports_reasoning": false,
    "lifecycle": "active",
    "litellm_key": "gemini/gemini-gemma-2-9b-it"
+  },
+  {
+   "provider": "google",
+   "model": "gemini-helium",
+   "input_per_mtok": 1.5,
+   "output_per_mtok": 7.5,
+   "cache_read_per_mtok": 0.075,
+   "context_window": 1048576,
+   "max_output_tokens": 1048576,
+   "supports_tools": true,
+   "supports_vision": true,
+   "supports_reasoning": true,
+   "lifecycle": "active",
+   "litellm_key": "gemini/gemini-helium"
   },
   {
    "provider": "google",
@@ -1973,7 +1986,7 @@
   },
   {
    "provider": "google",
-   "model": "lyria-realtime-exp",
+   "model": "lyria-4",
    "input_per_mtok": 0.0,
    "output_per_mtok": 0.0,
    "context_window": 1048576,
@@ -1981,9 +1994,8 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": false,
-   "deprecation_date": "2026-12-15",
-   "lifecycle": "deprecated",
-   "litellm_key": "gemini/lyria-realtime-exp"
+   "lifecycle": "active",
+   "litellm_key": "gemini/lyria-4"
   },
   {
    "provider": "minimax",
@@ -2299,6 +2311,62 @@
    "supports_reasoning": false,
    "lifecycle": "active",
    "litellm_key": "mistral/ministral-8b-latest"
+  },
+  {
+   "provider": "mistral",
+   "model": "mistral-5-0-flash",
+   "input_per_mtok": 0.21,
+   "output_per_mtok": 0.6,
+   "cache_read_per_mtok": 0.025,
+   "context_window": 1048576,
+   "max_output_tokens": 256000,
+   "supports_tools": true,
+   "supports_vision": true,
+   "supports_reasoning": true,
+   "lifecycle": "active",
+   "litellm_key": "mistral/mistral-5-0-flash"
+  },
+  {
+   "provider": "mistral",
+   "model": "mistral-5-0-nano",
+   "input_per_mtok": 0.105,
+   "output_per_mtok": 0.3,
+   "cache_read_per_mtok": 0.0125,
+   "context_window": 1048576,
+   "max_output_tokens": 256000,
+   "supports_tools": true,
+   "supports_vision": true,
+   "supports_reasoning": true,
+   "lifecycle": "active",
+   "litellm_key": "mistral/mistral-5-0-nano"
+  },
+  {
+   "provider": "mistral",
+   "model": "mistral-5-flash",
+   "input_per_mtok": 0.21,
+   "output_per_mtok": 0.6,
+   "cache_read_per_mtok": 0.025,
+   "context_window": 1048576,
+   "max_output_tokens": 256000,
+   "supports_tools": true,
+   "supports_vision": true,
+   "supports_reasoning": true,
+   "lifecycle": "active",
+   "litellm_key": "mistral/mistral-5-flash"
+  },
+  {
+   "provider": "mistral",
+   "model": "mistral-5-nano",
+   "input_per_mtok": 0.105,
+   "output_per_mtok": 0.3,
+   "cache_read_per_mtok": 0.0125,
+   "context_window": 1048576,
+   "max_output_tokens": 256000,
+   "supports_tools": true,
+   "supports_vision": true,
+   "supports_reasoning": true,
+   "lifecycle": "active",
+   "litellm_key": "mistral/mistral-5-nano"
   },
   {
    "provider": "mistral",
@@ -3081,34 +3149,6 @@
    "deprecation_date": "2027-01-20",
    "lifecycle": "deprecated",
    "litellm_key": "gpt-4o-mini-audio-preview-2024-12-17"
-  },
-  {
-   "provider": "openai",
-   "model": "gpt-4o-mini-search-preview",
-   "input_per_mtok": 0.15,
-   "output_per_mtok": 0.6,
-   "cache_read_per_mtok": 0.075,
-   "context_window": 128000,
-   "max_output_tokens": 16384,
-   "supports_tools": true,
-   "supports_vision": true,
-   "supports_reasoning": false,
-   "lifecycle": "active",
-   "litellm_key": "gpt-4o-mini-search-preview"
-  },
-  {
-   "provider": "openai",
-   "model": "gpt-4o-search-preview",
-   "input_per_mtok": 2.5,
-   "output_per_mtok": 10.0,
-   "cache_read_per_mtok": 1.25,
-   "context_window": 128000,
-   "max_output_tokens": 16384,
-   "supports_tools": true,
-   "supports_vision": true,
-   "supports_reasoning": false,
-   "lifecycle": "active",
-   "litellm_key": "gpt-4o-search-preview"
   },
   {
    "provider": "openai",
@@ -5017,6 +5057,12 @@
   },
   {
    "provider": "google",
+   "model": "gemini-4-argon",
+   "deprecation_date": "2026-12-15",
+   "litellm_key": "gemini/gemini-4-argon"
+  },
+  {
+   "provider": "google",
    "model": "gemini-omni-1.1-flash",
    "deprecation_date": "2026-12-10",
    "litellm_key": "gemini/gemini-omni-1.1-flash"
@@ -5026,6 +5072,12 @@
    "model": "gemini-omni-flash-preview",
    "deprecation_date": "2026-10-22",
    "litellm_key": "gemini/gemini-omni-flash-preview"
+  },
+  {
+   "provider": "google",
+   "model": "lyria-realtime-exp",
+   "deprecation_date": "2026-12-15",
+   "litellm_key": "gemini/lyria-realtime-exp"
   },
   {
    "provider": "mistral",
@@ -5263,9 +5315,21 @@
   },
   {
    "provider": "openai",
+   "model": "gpt-4o-mini-search-preview",
+   "deprecation_date": "2026-07-23",
+   "litellm_key": "gpt-4o-mini-search-preview"
+  },
+  {
+   "provider": "openai",
    "model": "gpt-4o-mini-search-preview-2025-03-11",
    "deprecation_date": "2026-07-23",
    "litellm_key": "gpt-4o-mini-search-preview-2025-03-11"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-4o-search-preview",
+   "deprecation_date": "2026-07-23",
+   "litellm_key": "gpt-4o-search-preview"
   },
   {
    "provider": "openai",
