@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "as_of": "2026-12-12",
+ "as_of": "2026-12-28",
  "source": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
  "providers": {
   "openai": {
@@ -1149,6 +1149,20 @@
   },
   {
    "provider": "anthropic",
+   "model": "claude-opus-5-6",
+   "input_per_mtok": 4.0,
+   "output_per_mtok": 20.0,
+   "cache_read_per_mtok": 0.2,
+   "context_window": 1000000,
+   "max_output_tokens": 128000,
+   "supports_tools": true,
+   "supports_vision": true,
+   "supports_reasoning": true,
+   "lifecycle": "active",
+   "litellm_key": "claude-opus-5-6"
+  },
+  {
+   "provider": "anthropic",
    "model": "claude-sonnet-4-6",
    "input_per_mtok": 3.0,
    "output_per_mtok": 15.0,
@@ -1188,6 +1202,20 @@
    "supports_reasoning": true,
    "lifecycle": "active",
    "litellm_key": "claude-sonnet-5-5"
+  },
+  {
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-6",
+   "input_per_mtok": 2.0,
+   "output_per_mtok": 10.0,
+   "cache_read_per_mtok": 0.1,
+   "context_window": 1000000,
+   "max_output_tokens": 128000,
+   "supports_tools": true,
+   "supports_vision": true,
+   "supports_reasoning": true,
+   "lifecycle": "active",
+   "litellm_key": "claude-sonnet-5-6"
   },
   {
    "provider": "cohere",
@@ -1467,7 +1495,7 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": false,
-   "deprecation_date": "2026-12-18",
+   "deprecation_date": "2027-01-30",
    "lifecycle": "deprecated",
    "litellm_key": "gemini/gemini-2.5-pro-preview-tts"
   },
@@ -1616,21 +1644,6 @@
   },
   {
    "provider": "google",
-   "model": "gemini-4-argon",
-   "input_per_mtok": 4.0,
-   "output_per_mtok": 20.0,
-   "cache_read_per_mtok": 0.2,
-   "context_window": 1048576,
-   "max_output_tokens": 1048576,
-   "supports_tools": true,
-   "supports_vision": true,
-   "supports_reasoning": true,
-   "deprecation_date": "2026-12-15",
-   "lifecycle": "deprecated",
-   "litellm_key": "gemini/gemini-4-argon"
-  },
-  {
-   "provider": "google",
    "model": "gemini-4-carbon",
    "input_per_mtok": 4.0,
    "output_per_mtok": 20.0,
@@ -1764,6 +1777,20 @@
    "supports_reasoning": false,
    "lifecycle": "active",
    "litellm_key": "gemini/gemini-gemma-2-9b-it"
+  },
+  {
+   "provider": "google",
+   "model": "gemini-helium",
+   "input_per_mtok": 1.5,
+   "output_per_mtok": 7.5,
+   "cache_read_per_mtok": 0.075,
+   "context_window": 1048576,
+   "max_output_tokens": 1048576,
+   "supports_tools": true,
+   "supports_vision": true,
+   "supports_reasoning": true,
+   "lifecycle": "active",
+   "litellm_key": "gemini/gemini-helium"
   },
   {
    "provider": "google",
@@ -1973,7 +2000,7 @@
   },
   {
    "provider": "google",
-   "model": "lyria-realtime-exp",
+   "model": "lyria-4",
    "input_per_mtok": 0.0,
    "output_per_mtok": 0.0,
    "context_window": 1048576,
@@ -1981,9 +2008,8 @@
    "supports_tools": false,
    "supports_vision": false,
    "supports_reasoning": false,
-   "deprecation_date": "2026-12-15",
-   "lifecycle": "deprecated",
-   "litellm_key": "gemini/lyria-realtime-exp"
+   "lifecycle": "active",
+   "litellm_key": "gemini/lyria-4"
   },
   {
    "provider": "minimax",
@@ -2096,7 +2122,7 @@
    "input_per_mtok": 0.3,
    "output_per_mtok": 0.9,
    "cache_read_per_mtok": 0.03,
-   "context_window": 128000,
+   "context_window": 256000,
    "max_output_tokens": 128000,
    "supports_tools": true,
    "supports_vision": false,
@@ -2111,7 +2137,7 @@
    "input_per_mtok": 0.3,
    "output_per_mtok": 0.9,
    "cache_read_per_mtok": 0.03,
-   "context_window": 128000,
+   "context_window": 256000,
    "max_output_tokens": 128000,
    "supports_tools": true,
    "supports_vision": false,
@@ -2155,9 +2181,10 @@
    "output_per_mtok": 4.4,
    "cache_read_per_mtok": 0.14,
    "context_window": 1048576,
+   "max_output_tokens": 131072,
    "supports_tools": true,
    "supports_vision": false,
-   "supports_reasoning": false,
+   "supports_reasoning": true,
    "lifecycle": "active",
    "litellm_key": "mistral/glm-5-latest"
   },
@@ -2250,7 +2277,7 @@
    "input_per_mtok": 0.1,
    "output_per_mtok": 0.1,
    "cache_read_per_mtok": 0.01,
-   "context_window": 262144,
+   "context_window": 131072,
    "max_output_tokens": 131072,
    "supports_tools": true,
    "supports_vision": true,
@@ -2264,7 +2291,7 @@
    "input_per_mtok": 0.1,
    "output_per_mtok": 0.1,
    "cache_read_per_mtok": 0.01,
-   "context_window": 262144,
+   "context_window": 131072,
    "max_output_tokens": 131072,
    "supports_tools": true,
    "supports_vision": true,
@@ -2302,6 +2329,62 @@
   },
   {
    "provider": "mistral",
+   "model": "mistral-5-0-flash",
+   "input_per_mtok": 0.21,
+   "output_per_mtok": 0.6,
+   "cache_read_per_mtok": 0.025,
+   "context_window": 1048576,
+   "max_output_tokens": 256000,
+   "supports_tools": true,
+   "supports_vision": true,
+   "supports_reasoning": true,
+   "lifecycle": "active",
+   "litellm_key": "mistral/mistral-5-0-flash"
+  },
+  {
+   "provider": "mistral",
+   "model": "mistral-5-0-nano",
+   "input_per_mtok": 0.105,
+   "output_per_mtok": 0.3,
+   "cache_read_per_mtok": 0.0125,
+   "context_window": 1048576,
+   "max_output_tokens": 256000,
+   "supports_tools": true,
+   "supports_vision": true,
+   "supports_reasoning": true,
+   "lifecycle": "active",
+   "litellm_key": "mistral/mistral-5-0-nano"
+  },
+  {
+   "provider": "mistral",
+   "model": "mistral-5-flash",
+   "input_per_mtok": 0.21,
+   "output_per_mtok": 0.6,
+   "cache_read_per_mtok": 0.025,
+   "context_window": 1048576,
+   "max_output_tokens": 256000,
+   "supports_tools": true,
+   "supports_vision": true,
+   "supports_reasoning": true,
+   "lifecycle": "active",
+   "litellm_key": "mistral/mistral-5-flash"
+  },
+  {
+   "provider": "mistral",
+   "model": "mistral-5-nano",
+   "input_per_mtok": 0.105,
+   "output_per_mtok": 0.3,
+   "cache_read_per_mtok": 0.0125,
+   "context_window": 1048576,
+   "max_output_tokens": 256000,
+   "supports_tools": true,
+   "supports_vision": true,
+   "supports_reasoning": true,
+   "lifecycle": "active",
+   "litellm_key": "mistral/mistral-5-nano"
+  },
+  {
+   "provider": "mistral",
    "model": "mistral-code-agent-latest",
    "input_per_mtok": 0.4,
    "output_per_mtok": 2.0,
@@ -2320,7 +2403,7 @@
    "input_per_mtok": 0.3,
    "output_per_mtok": 0.9,
    "cache_read_per_mtok": 0.03,
-   "context_window": 128000,
+   "context_window": 256000,
    "max_output_tokens": 128000,
    "supports_tools": true,
    "supports_vision": false,
@@ -2335,7 +2418,7 @@
    "input_per_mtok": 0.3,
    "output_per_mtok": 0.9,
    "cache_read_per_mtok": 0.03,
-   "context_window": 128000,
+   "context_window": 256000,
    "max_output_tokens": 128000,
    "supports_tools": true,
    "supports_vision": false,
@@ -2380,7 +2463,7 @@
    "output_per_mtok": 2.1,
    "cache_read_per_mtok": 0.07,
    "context_window": 1048576,
-   "max_output_tokens": 1048576,
+   "max_output_tokens": 262144,
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
@@ -2394,7 +2477,7 @@
    "output_per_mtok": 2.1,
    "cache_read_per_mtok": 0.07,
    "context_window": 1048576,
-   "max_output_tokens": 1048576,
+   "max_output_tokens": 262144,
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
@@ -2408,7 +2491,7 @@
    "output_per_mtok": 2.1,
    "cache_read_per_mtok": 0.07,
    "context_window": 1048576,
-   "max_output_tokens": 1048576,
+   "max_output_tokens": 262144,
    "supports_tools": true,
    "supports_vision": true,
    "supports_reasoning": true,
@@ -2680,7 +2763,7 @@
    "model": "zai-glm-5-4",
    "input_per_mtok": 1.4,
    "output_per_mtok": 4.4,
-   "cache_read_per_mtok": 0.14,
+   "cache_read_per_mtok": 0.18,
    "context_window": 1048576,
    "max_output_tokens": 128000,
    "supports_tools": true,
@@ -3081,34 +3164,6 @@
    "deprecation_date": "2027-01-20",
    "lifecycle": "deprecated",
    "litellm_key": "gpt-4o-mini-audio-preview-2024-12-17"
-  },
-  {
-   "provider": "openai",
-   "model": "gpt-4o-mini-search-preview",
-   "input_per_mtok": 0.15,
-   "output_per_mtok": 0.6,
-   "cache_read_per_mtok": 0.075,
-   "context_window": 128000,
-   "max_output_tokens": 16384,
-   "supports_tools": true,
-   "supports_vision": true,
-   "supports_reasoning": false,
-   "lifecycle": "active",
-   "litellm_key": "gpt-4o-mini-search-preview"
-  },
-  {
-   "provider": "openai",
-   "model": "gpt-4o-search-preview",
-   "input_per_mtok": 2.5,
-   "output_per_mtok": 10.0,
-   "cache_read_per_mtok": 1.25,
-   "context_window": 128000,
-   "max_output_tokens": 16384,
-   "supports_tools": true,
-   "supports_vision": true,
-   "supports_reasoning": false,
-   "lifecycle": "active",
-   "litellm_key": "gpt-4o-search-preview"
   },
   {
    "provider": "openai",
@@ -3740,6 +3795,28 @@
    "supports_reasoning": true,
    "lifecycle": "active",
    "litellm_key": "gpt-6.3-astra"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-6.3-astra-law",
+   "input_per_mtok": 8.0,
+   "output_per_mtok": 40.0,
+   "cache_read_per_mtok": 0.4,
+   "context_tiers": [
+    {
+     "above_tokens": 272000,
+     "input_per_mtok": 16.0,
+     "output_per_mtok": 60.0,
+     "cache_read_per_mtok": 0.8
+    }
+   ],
+   "context_window": 922000,
+   "max_output_tokens": 128000,
+   "supports_tools": true,
+   "supports_vision": true,
+   "supports_reasoning": true,
+   "lifecycle": "active",
+   "litellm_key": "gpt-6.3-astra-law"
   },
   {
    "provider": "openai",
@@ -5017,6 +5094,12 @@
   },
   {
    "provider": "google",
+   "model": "gemini-4-argon",
+   "deprecation_date": "2026-12-15",
+   "litellm_key": "gemini/gemini-4-argon"
+  },
+  {
+   "provider": "google",
    "model": "gemini-omni-1.1-flash",
    "deprecation_date": "2026-12-10",
    "litellm_key": "gemini/gemini-omni-1.1-flash"
@@ -5026,6 +5109,12 @@
    "model": "gemini-omni-flash-preview",
    "deprecation_date": "2026-10-22",
    "litellm_key": "gemini/gemini-omni-flash-preview"
+  },
+  {
+   "provider": "google",
+   "model": "lyria-realtime-exp",
+   "deprecation_date": "2026-12-15",
+   "litellm_key": "gemini/lyria-realtime-exp"
   },
   {
    "provider": "mistral",
@@ -5263,9 +5352,21 @@
   },
   {
    "provider": "openai",
+   "model": "gpt-4o-mini-search-preview",
+   "deprecation_date": "2026-07-23",
+   "litellm_key": "gpt-4o-mini-search-preview"
+  },
+  {
+   "provider": "openai",
    "model": "gpt-4o-mini-search-preview-2025-03-11",
    "deprecation_date": "2026-07-23",
    "litellm_key": "gpt-4o-mini-search-preview-2025-03-11"
+  },
+  {
+   "provider": "openai",
+   "model": "gpt-4o-search-preview",
+   "deprecation_date": "2026-07-23",
+   "litellm_key": "gpt-4o-search-preview"
   },
   {
    "provider": "openai",
